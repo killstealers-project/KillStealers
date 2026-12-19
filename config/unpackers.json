@@ -1,0 +1,18 @@
+{
+  "_comment": "Generic-packer rule name -> unpacker mapping. 'tool' path is relative to the KillStealers working directory (or absolute); on non-Windows the runner also tries the path without the .exe suffix. Placeholders: {input} = current working sample path, {output_dir} = directory the unpacker should write its output to (created by the pipeline). See EXTRACTOR_SPEC.md for the KSUNPACK:OUTPUT: marker contract.",
+  "ConfuserEx2": {
+    "tool": "tools/CE2-Unpacker.exe",
+    "args": ["{input}", "--out", "{output_dir}"],
+    "timeout_seconds": 120
+  },
+  "DotNetReactor": {
+    "tool": "tools/NetReactorSlayer.exe",
+    "args": ["{input}"],
+    "timeout_seconds": 120
+  },
+  "UPX": {
+    "tool": "tools/UPX-Unpacker.exe",
+    "args": ["{input}", "--out", "{output_dir}"],
+    "timeout_seconds": 60
+  }
+}

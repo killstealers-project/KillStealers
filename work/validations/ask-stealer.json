@@ -1,0 +1,122 @@
+{
+  "family": "ASK Stealer",
+  "round": "v0.4.3",
+  "date": "2026-12-19",
+  "method": "static only; nothing executed, interpreted or emulated (the 620 MB thirteen-part cracked-kit archive reassembled from the operator-supplied split zip and extracted with unzip; analysis via pefile/capstone-free byte scans, yara-python 4.5.4 for rule parity, and the round's own extractor)",
+  "material": [
+    {
+      "path": "ask_stealer.zip (split .001-.013, 620 MB)",
+      "sha256": "n/a (reassembled archive, deleted after extraction)",
+      "role": "operator-supplied cracked kit from thread-community.net"
+    },
+    {
+      "path": "builder/workspace/out/payload.dll",
+      "sha256": "9492e6f1494ba073d76d80db94680d6c441438977cd5be1e516c1ef76f7f3c45",
+      "role": "mingw C++17 payload DLL, 2026-05-01 build, exports Run, imphash 27e8cace9ca1d906cb213e01d8e7f379"
+    },
+    {
+      "path": "builder/workspace/main_payload/payload.dll",
+      "sha256": "1403b55319b170cf6c7c678732e2b0fc1a5662232623c7a6a34bd3a95e7edd39",
+      "role": "same-source payload DLL, 2026-04-21 build, same imphash"
+    },
+    {
+      "path": "builder/workspace/out/shellcode.bin",
+      "sha256": "cd6f14afdaf91e11275105abb530406700fd5083067f9c11d5b3f9c8450da2a6",
+      "role": "sRDI 0.1.0 output (bootstrap at 0, payload DLL embedded byte-exact at +0x364f)"
+    },
+    {
+      "path": "builder/workspace/out/sideloading/DWrite.dll",
+      "sha256": "757049d1c5502c9c3724418230e9060e21cb2a493607f8eeef37592e13e42faf",
+      "role": "Rust ask_loader build exported as DWrite.dll (13.6 MB); embedded shellcode at 0x581d7a, embedded payload DLL at 0x5853c9"
+    },
+    {
+      "path": "builder/workspace/loader/target/x86_64-pc-windows-gnu/release/ask_loader.dll",
+      "sha256": "757049d1c5502c9c3724418230e9060e21cb2a493607f8eeef37592e13e42faf",
+      "role": "the cargo build output (byte-identical to the shipped DWrite.dll)"
+    },
+    {
+      "path": "builder/workspace/builder_manager/bin/builder_manager",
+      "sha256": "871f6b9e3c90511dacb6d4b21ee7941a28059580fa6f8a1bc2efa21abe90403f",
+      "role": "the Rust build daemon (Linux ELF)"
+    },
+    {
+      "path": "builder/workspace/out/sideloading.zip",
+      "sha256": "36425f0f0af28bdc1c5461aa9ba2d22b3349de7c8edf56ccadf02b2bd6b772e8",
+      "role": "the delivery package (genuine signed Notion.exe + malicious DWrite.dll + icudtl.dat + v8_context_snapshot.bin)"
+    },
+    {
+      "path": "builder/workspace/out/sideloading/Notion.exe",
+      "sha256": "6580792d81bdd2a2e65b1a954d1ac4861e72cc3f16b6619f8e47d8eea29ddc2c",
+      "role": "genuine signed Notion Electron host (214 MB) - masquerade, must NOT identify"
+    },
+    {
+      "path": "builder/workspace/main_payload/sup/generate_shellcode",
+      "sha256": "51aea273566c672525c8a50d5e00fb433904f34bced7faeb9f1e010d2abd93b8",
+      "role": "public sRDI 0.1.0 wrapper tool (upstream, informational)"
+    },
+    {
+      "path": "builder/workspace/main_payload/sup/reflective_loader.dll",
+      "sha256": "56e8ffef130823a1365270425d75ab3026c5d93dbc820e0c14d5ee02cd312b50",
+      "role": "public sRDI reflective loader stub (upstream, must NOT identify)"
+    },
+    {
+      "path": "stealer_c2/workspace/output/04d448ca-7342-4f2a-92ca-95e2b4b7d484.zip",
+      "sha256": "6a1d72d242ba4ca26df96fea5fbabc912166aaaf7382930106760e03ab8801ec",
+      "role": "real victim log left in the relay output (structure inventoried; contents never read)"
+    },
+    {
+      "path": "web/workspace/ask_stealer (Next.js panel), stealer_c2 (python relay), builder/* sources, docker-compose.yml",
+      "sha256": "per-file, see docs/families/AskStealer.md",
+      "role": "panel / relay / builder sources - the non-PE artifact matrix"
+    }
+  ],
+  "positive_results": {
+    "yara": {
+      "payload.dll (9492e6f1)": ["AskStealer_Payload_ID (w3)", "AskStealer_Payload_Support (w1)"],
+      "payload.dll (1403b553)": ["AskStealer_Payload_ID (w3)", "AskStealer_Payload_Support (w1)"],
+      "DWrite.dll (757049d1)": ["AskStealer_Loader_ID (w3)", "AskStealer_Loader_Support (w1)", "AskStealer_Payload_ID (w3, embedded copy)", "AskStealer_Payload_Support (w1, embedded copy)", "AskStealer_SRDI_Shellcode (w2, embedded copy)"],
+      "shellcode.bin (cd6f14af)": ["AskStealer_SRDI_Shellcode (w2)", "AskStealer_Payload_Source (w1)"],
+      "sideloading.zip (36425f0f)": ["AskStealer_Sideloading_Package (w2)"],
+      "builder_manager (871f6b9e)": ["AskStealer_Builder_Infra (w1)"],
+      "victim log zip (6a1d72d2)": ["AskStealer_Log_Artifact (w1)"],
+      "sources (12 files: main.cpp, recon.cpp, abe_decrypt.cpp, data_collector.cpp, unlock.cpp, lib.rs, lib_template.rs, sysinfo.rs, exfill.rs, discord_bot.py + .pyc, config.py, gate/create/discord_tokens route.ts, schema.prisma, docker-compose.yml, .env, compile.rs, config.rs, com)": ["AskStealer_Payload_Source / AskStealer_Loader_Source / AskStealer_Panel_Source / AskStealer_Builder_Infra / AskStealer_C2_Relay (w1 each)"],
+      "pipeline_scoring": {
+        "payload.dll": "ASK Stealer 4 (winner; residual w1 informational: AgentTesla_Suite_Support, RiseProStealer_Suite_Support)",
+        "DWrite.dll": "ASK Stealer 10 (winner; residual w1 informational: AgentTesla, RisePro, SalatStage blob-loader, WardenStealer_Kit_Support)"
+      }
+    },
+    "extractor": {
+      "payload.dll (both builds)": "identified (variant payload-dll): 7/IID battery with wide offsets, 6/6 SQLs, NT fallback, MetaMask+Phantom IDs, process gate, GCM profile, SQLite amalgamation, staging formats",
+      "DWrite.dll": "identified (variant loader-with-embedded-payload): loader + injection + exfil + fingerprint components, full embedded payload battery, webhook + browser targets + reg key + geo endpoint IOCs; carves AskStealer_carved_shellcode.bin (1944655 bytes, sha256 cd6f14af...) + AskStealer_carved_payload.dll (1930752 bytes, sha256 9492e6f1...) - byte-exact round-trip against the standalone kit files proven",
+      "shellcode.bin": "identified (variant srdi-shellcode): bootstrap + embedded payload carve (1930752 bytes, sha256 9492e6f1...) + full payload battery",
+      "sideloading.zip": "identified (variant sideloading-package): 4-entry inventory with masquerade note",
+      "builder_manager": "identified (variant builder-manager): panel endpoints + pipeline evidence",
+      "victim log zip": "identified (variant log-artifact): 68 entries, Brave+Chrome staging trees, systeminfo.json victim metadata (HWID/OS/IP/country/state/city surfaced as IOC-class data), approximate credential object counts; credential values never read",
+      "sources": "identified 18/18 across variants payload-source (5 files), loader-source (5), relay-source (3), panel-source (5), builder-infra-source (3) - some files classify into multiple passes",
+      "carve_round_trip": "PASS - embedded payload DLL carved from both shellcode.bin and DWrite.dll hashes equal to the standalone out/payload.dll build"
+    }
+  },
+  "negative_controls": {
+    "yara": "146 negatives scanned (repo fixtures, sample_tests ACR.dll.bin/Meta.exe.bin/RedLine.exe.bin, all 124 shipped extractor binaries incl. the new AskStealer pair, both pipeline binaries, system files) - 0 fires",
+    "yara_self_match": "0 (anchors XOR-hex-encoded in extractor source; compiled AskStealer and AskStealer.exe scanned with the suite - no fires)",
+    "extractor": "148 negatives - 0 identification fires, all exit 0 with identified:false",
+    "upstream_non_targets": "genuine Notion.exe, sRDI generate_shellcode + reflective_loader.dll, the XSS.AC msgbox demo DWrite.dll: no ASK identification (correct - upstream/teaching artifacts)",
+    "off_family_timing": "DWrite.dll (13.6 MB) full analysis 0.06s; Notion.exe (214 MB) 0.22s; all negatives < 0.25s"
+  },
+  "cross_family_qa": [
+    {
+      "issue": "WardenStealer_Kit_ID (w3) fired on the ASK payload DLLs: the morphed-pool regex ([\\x21-\\x7e]{400} with #pool >= 200) counts overlapping start offsets, and a single ~600-char SQLite amalgamation string satisfied the count; the mingw .tls section provided the required TLS data directory",
+      "fix": "SQLite negative guards added to the pool disjunct only ($sq1 'SQLite format 3' / $sq2 'SQLITE_' / $sq3 'sqlite3_'); Warden builds are Rust without the amalgamation, so their coverage is unchanged; 0 fires on ASK binaries after the fix; the pre-existing 146-negative set re-run clean"
+    },
+    {
+      "issue": "MopsStealer_Kit_ID (w3) fired on the ASK DWrite.dll (2539 overlapping junk-spray matches from stock Rust std error text) and, pre-existing, on sample_tests/ACR.dll.bin (21478 matches from an embedded Unicode test-sentence table in 1.2 MB)",
+      "fix": "spray gate raised 2000 -> 20000 and 900KB -> 6MB filesize (the Mops corpus spray regions are 11-13 MB dedicated filler sections - both gates hold with orders of magnitude to spare); 0 fires on all 150 negatives + ASK binaries after the fix"
+    },
+    {
+      "issue": "residual weight-1 informational hits on ASK binaries (AgentTesla_Suite_Support, RiseProStealer_Suite_Support, SalatStealer_Stage_Rust_BlobLoader, WardenStealer_Kit_Support)",
+      "resolution": "documented, tolerated per the repo bar (only weight-3 cross-family fires gate identification); the ASK winner margin is 4:1 on the payload and 10:1..10:3 on the loader"
+    }
+  ],
+  "scope_note": "full 1035-PE collection-corpus matrix not re-run for this single-family round (same scope note as the Meduza/RustyStealer rounds); the suite was pre-checked against the repo's complete negative set (fixtures, sample_tests, all 124 shipped extractor binaries, both pipeline binaries) plus the kit's own upstream non-targets (genuine Notion.exe, sRDI tooling, the XSS.AC demo), and the round's cross-family QA fixed the two weight-3 gate collisions it surfaced",
+  "nothing_executed": true
+}

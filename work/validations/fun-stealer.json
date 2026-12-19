@@ -1,0 +1,225 @@
+{
+ "family": "FunStealer",
+ "round": "v0.4.0",
+ "date": "2026-12-18",
+ "method": "static only; nothing executed (pefile/capstone/unicorn/yara-python in-session for reverse engineering; the payload splitmix64/LCG/xorshift keystream generators were re-implemented and validated byte-exact against unicorn emulation of the original loops)",
+ "material": [
+  {
+   "path": "4228d58215ad7513ba0d96e59885c8bfafeba0e8f5906aa36ea25e9d71f902ca.exe",
+   "sha256": "4228d58215ad7513ba0d96e59885c8bfafeba0e8f5906aa36ea25e9d71f902ca",
+   "role": "corpus sample (MalwareBazaar pull, AES zip password \"infected\")"
+  },
+  {
+   "path": "ceea239c723eb58222c7c3bc590a2cb0af01e29263490f070a61f31dacb10b46.exe",
+   "sha256": "ceea239c723eb58222c7c3bc590a2cb0af01e29263490f070a61f31dacb10b46",
+   "role": "corpus sample (MalwareBazaar pull, AES zip password \"infected\")"
+  },
+  {
+   "path": "d46d56b4545096212adc6ad217e2feaed43ac99a3c3d32588edef9d2ccfe18ae.exe",
+   "sha256": "d46d56b4545096212adc6ad217e2feaed43ac99a3c3d32588edef9d2ccfe18ae",
+   "role": "corpus sample (MalwareBazaar pull, AES zip password \"infected\")"
+  },
+  {
+   "path": "payload_image.bin (raw container, kit)",
+   "sha256": "see kit artifact manifest",
+   "role": "kit artifact (independently shared unpacked chain; anchors reverse correctness)"
+  },
+  {
+   "path": "payload.exe / funstealer_unpacked.exe / live_dump.bin / stage1.bin / text_dec.bin (kit unpack artifacts)",
+   "sha256": "see kit artifact manifest",
+   "role": "kit artifact (independently shared unpacked chain; anchors reverse correctness)"
+  }
+ ],
+ "extractor": "extractors/FunStealer (+ .exe), toolsrc/funstealerextractor",
+ "reference": "docs/families/FunStealer.md",
+ "positives": [
+  {
+   "sample": "4228d58215ad7513ba0d96e59885c8bfafeba0e8f5906aa36ea25e9d71f902ca.exe",
+   "identified": true,
+   "components": [
+    "crypter payload section",
+    "crypter chain reversed",
+    "payload container parsed",
+    "payload .init LCG decrypt",
+    "payload plaintext markers",
+    "payload config decoded",
+    "masquerade VERSIONINFO"
+   ],
+   "ioc_count": 44,
+   "exit0": true
+  },
+  {
+   "sample": "ceea239c723eb58222c7c3bc590a2cb0af01e29263490f070a61f31dacb10b46.exe",
+   "identified": true,
+   "components": [
+    "crypter payload section",
+    "crypter chain reversed",
+    "payload container parsed",
+    "payload .init LCG decrypt",
+    "payload plaintext markers",
+    "payload config decoded",
+    "masquerade VERSIONINFO"
+   ],
+   "ioc_count": 43,
+   "exit0": true
+  },
+  {
+   "sample": "d46d56b4545096212adc6ad217e2feaed43ac99a3c3d32588edef9d2ccfe18ae.exe",
+   "identified": true,
+   "components": [
+    "crypter payload section",
+    "crypter chain reversed",
+    "payload container parsed",
+    "payload .init LCG decrypt",
+    "payload plaintext markers",
+    "payload config decoded",
+    "masquerade VERSIONINFO"
+   ],
+   "ioc_count": 43,
+   "exit0": true
+  },
+  {
+   "sample": "payload.exe (kit, file-layout, .text encrypted)",
+   "identified": true,
+   "components": [
+    "payload .init LCG decrypt (in-place image)",
+    "payload plaintext markers",
+    "payload config decoded"
+   ],
+   "ioc_count": 44,
+   "exit0": true
+  },
+  {
+   "sample": "funstealer_unpacked.exe (kit, runtime memory dump)",
+   "identified": true,
+   "components": [
+    "payload image (decrypted)",
+    "payload plaintext markers",
+    "payload config decoded"
+   ],
+   "ioc_count": 44,
+   "exit0": true
+  },
+  {
+   "sample": "FunStealer container rebuilt from 4228d582 (kit artifact shape)",
+   "identified": true,
+   "components": [
+    "raw container input",
+    "payload .init LCG decrypt",
+    "payload plaintext markers",
+    "payload config decoded"
+   ],
+   "ioc_count": 44,
+   "exit0": true
+  }
+ ],
+ "negatives": [
+  {
+   "sample": "265771fe76b657fefeab24216d1bad0274a5cf135b41a617117388722f0de11d.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "2e25ddd915bedc314fd40d4c98cbeef41d7d73a557c8d57cccd77f449fd213b5.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "40896ad712940c980d7dcdf4304607c175bad4da5a55d8f5ab6af9133c2f69df.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "4cb8f7a1d096063a0ba9baeaa714f5195bee709be817fd4ee798425634beae30.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "5ab89c7cb05b9e8f2a5ec4b95bf982580de10012f11d17f385b8aac797a0428f.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "732d141b30834f26396b5e4aad670e9ffc18df59f6a3add31acee05d6e3b127b.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "96134b2d40d9c49af393f48852a9be0850818c6c19d589facfe5be119a0f9785.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "a1b811f026282398af8f6ab838f22bd447234ca6c1820ff9ca7ff2f3d5b1126b.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "b5033b47201b57f32c7bbbc5b4c03694e9bdd991288b9c8bf013157eee1844c5.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "b52962808d8abc251883264fe1bd834e7f9b5d461c417b7f4a24b8dd5d8667c7.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "bc9bf28fc87a72cf6e154c90ed4b8276df90d5944c086f45ee3ae45906b91cb0.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "bf3b28bbf5c82a9ed83336acbe3ac76127a9838734ae96b97a7eb414dd55419e.ps1",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "cc7021e39dee0422c724a404a3b9256697f23aa622428df23e4846faa01e0022.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "da45148667aecc675d2678067943caeb2d97db76f8cab4f44f6227462f99b2f8.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "e15df2d7025678d126bb7fc30d2a7fa9f8938ee7325447039b935e26636a3163.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "e7db56c3c51785e7a69f68bedb9be4715c4d0cb9346187bfc80700d71057e8c9.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "ef419815ce94f33a42350c2f4df29272832f269aec23f5c05b12e18591a15a5f.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  },
+  {
+   "sample": "fa294a9c80d8e5b9815fccef7519bfa579afbb1de286fdd3a0ef045825d9e3ed.exe",
+   "identified": false,
+   "note": "Mops/Warden cross-corpus negative"
+  }
+ ],
+ "summary": {
+  "extractor_positives": "6/6 (three packed crypter builds unpacked end-to-end: junk-spray de-interleave -> xorshift32-derived AES-256-CBC -> LZXPRESS-Huffman -> container -> mapped payload -> .init LCG .text decrypt -> splitmix64 config replay; kit file-layout payload and runtime dump also fully processed; 43-44 IOCs each incl. c2_domain ambervalley.fun / localhost8000.fun, campaign_header X-Campaign-ID, config_lander __CFGLD_PTR, browser/telegram/steam/wallet/firefox targets)",
+  "extractor_negatives": "18/18 clean (9-sample Mops Stealer corpus + 9-sample Warden Stealer corpus, all identified:false)",
+  "yara": "Crypter_ID fires 3/3 packed builds (stub_head + secscan loop + masquerade identity each); Payload_ID fires 7/7 container/mapped/dump/kit shapes (container base anchor, .init stub + report template + ECDH types, or >=50 splitmix decoder signatures); Support adds context on all packed builds; 0/19 false positives on the cross-corpus matrix; no cross-family hits from the repo's other suites on the corpus",
+  "scope_note": "full 17k-corpus FP matrix not re-run for this single addition (same scope note as v0.3.8/v0.3.9 rounds)"
+ },
+ "limitations": [
+  "per-victim petition_id/build_id travel at runtime through the __CFGLD_PTR environment-variable handoff; not recoverable statically",
+  "all per-build constants (magics, seeds, hash finalizers, LCG parameters, string XOR keys) rotate per build; detection anchors on the stable stub geometry, descriptor self-consistency and decoder signature density instead",
+  "headers-wiped memory dumps (kit live_13.bin shape) are documented but not reconstructed (no PE header to parse)",
+  "the ECDH-P256 session layer and WinHTTP protocol bodies are runtime behavior; static report recovers the transport module, C2 domains and the report template"
+ ]
+}

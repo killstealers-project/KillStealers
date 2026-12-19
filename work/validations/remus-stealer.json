@@ -1,0 +1,438 @@
+{
+  "family": "RemusStealer",
+  "round": "v0.3.6",
+  "material": [
+    {
+      "path": "corpus native core build A",
+      "sha256": "63b85297a50a9358ef6e9325b39eda86db388777d1cfcddc27fa119994fbf9fb",
+      "role": "unpacked Dec-2026 MSVC x64 core build (256 KB)"
+    },
+    {
+      "path": "corpus native core build B",
+      "sha256": "df6ca804f754a886446cb6bb2de21fdc5fdeca5baffcabb1b16fe16432cdaf92",
+      "role": "same build, per-build key blob + build id differ only"
+    },
+    {
+      "path": "corpus appended-section crypter",
+      "sha256": "870f7eb8dc97a021545d1c1e5dd20bc4268635f0e85f060280a94787558dcbcc",
+      "role": "same .text + random-named sections, entry redirected (delivery form)"
+    },
+    {
+      "path": "corpus 'Backup Helper' CTF1 crypter",
+      "sha256": "b116218d66d4651948c4efdb0c0dd8aa7f8a51d84bb655bbcf70672555a53b38",
+      "role": "CTF1 ChaCha20-Poly1305 delivery form; unpacked here"
+    },
+    {
+      "path": "corpus Go campaign tool A",
+      "sha256": "3efb4e694a0b405f236f4aeac06d1419795858710be62fc85ece2444e6ee9f2e",
+      "role": "go1.21.9 obfuscated tool, self-cert 'Nova Sphere Holdings'"
+    },
+    {
+      "path": "corpus Go campaign tool B",
+      "sha256": "45e30b8c4d22f2d2d83a07f8e067464a2f77b1ee818128992ca3aaf06eb24c10",
+      "role": "go1.21.9 obfuscated tool, self-cert 'Iron Grid Solutions'"
+    },
+    {
+      "path": "corpus injector/watchdog DLL",
+      "sha256": "158762279441d1e8448879227df8a6528abf33e62f8c3ff860f878125c818893",
+      "role": "campaign DLL without a family anchor (documented boundary)"
+    },
+    {
+      "path": "kit stub template",
+      "sha256": "257c8a1a790e3e4d88910f5d4ce4fb3fd1419432d43142ace7c61e4b7adc243d",
+      "role": "leaked Remus-log-format kit stel.exe (MinGW)"
+    },
+    {
+      "path": "kit loader template",
+      "sha256": "54c9925b1c8ae47981076e008cf948ab9f475b0a990fe3cbae8164d5cccf6535",
+      "role": "kit loader.exe (URLDownloadToFile dropper)"
+    },
+    {
+      "path": "unpacked CTF1 inner image (recovered)",
+      "sha256": "a27f6f0b703e899b5ac807f827ddebb19779efa4580d639a1c3e289250b3b578",
+      "role": "135,490-byte header-mangled PE, Poly1305 tag verified"
+    }
+  ],
+  "extractor": "toolsrc/remusextractor (extractors/RemusStealer + .exe)",
+  "positive": {
+    "kit_stub_built": {
+      "label": "kit stub built per panel/lib/build.js",
+      "sample": "kit_stub_built.exe",
+      "sha256": "507a97dc50ab8251a0770ec088f1f4db537bf1bcca138668467768a706fae990",
+      "exit": 0,
+      "identified": true,
+      "variant": "Remus log-format kit stub (STELCFG1 tail config)",
+      "config": {
+        "antivm": true,
+        "build_id": "9f16c8e0a4b34d7f8e2c5a6b7d8e9f01",
+        "clipper": {
+          "active": true,
+          "btc": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"
+        },
+        "collectors": {
+          "cookies": true,
+          "discord": true,
+          "passwords": true,
+          "telegram": true,
+          "wallets": true
+        },
+        "compiler_hint": "MinGW-w64 (msvcrt.dll import; matches the shipped kit toolchain)",
+        "config_version": 2,
+        "email_intercept": false,
+        "log_transport_key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+        "max_file_mb": 64,
+        "persist": true,
+        "reverse": true,
+        "reverse_url": "http://203.0.113.77:18081",
+        "screen": true,
+        "sections": [
+          ".text(v 0x124590/r 0x124600)",
+          ".data(v 0x2060/r 0x2200)",
+          ".rdata(v 0x17930/r 0x17a00)",
+          ".pdata(v 0xc0fc/r 0xc200)",
+          ".xdata(v 0x13eec/r 0x14000)",
+          ".bss(v 0x1300/r 0x0)",
+          ".idata(v 0x281c/r 0x2a00)",
+          ".tls(v 0x10/r 0x200)",
+          ".reloc(v 0x1528/r 0x1600)",
+          "/4(v 0x9c0/r 0xa00)",
+          "/19(v 0x1fb56/r 0x1fc00)",
+          "/31(v 0x58b7/r 0x5a00)",
+          "/45(v 0xe155/r 0xe200)",
+          "/57(v 0x2830/r 0x2a00)",
+          "/70(v 0x353/r 0x400)",
+          "/81(v 0x3574/r 0x3600)",
+          "/97(v 0x10e19/r 0x11000)",
+          "/113(v 0x980/r 0xa00)"
+        ],
+        "stub_anchor_count": 19,
+        "stub_anchors": [
+          "screenshot.bmp",
+          "info.json",
+          "Clipboard/clipboard.txt",
+          "Discord/tokens.txt",
+          "Steam/config.vdf",
+          "Steam/loginusers.vdf",
+          "Steam/registry.vdf",
+          "Telegram/tdata",
+          "Wallets/",
+          "/api/rp/control?build_id=",
+          "PK11_CheckUserPassword",
+          "SELECT origin_url,username_value,password_value FROM logins",
+          "SELECT host_key,name,encrypted_value,path,expires_utc FROM cookies",
+          "SELECT name_on_card,expiration_month,expiration_year,card_number_encrypted FROM credit_cards",
+          "SELECT host,name,value,path,expiry FROM moz_cookies",
+          "steamLoginSecure",
+          "Content-Disposition: form-data; name=\"build_id\"",
+          "{\"version\":2,\"build_id\":",
+          "v20 browser not running"
+        ],
+        "tag": "redline-rig",
+        "title": "nov push",
+        "upload_url": "http://203.0.113.77:18080/api/upload"
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "gates": [
+          "http://203.0.113.77:18080/api/upload",
+          "http://203.0.113.77:18081"
+        ],
+        "other": [
+          "build_id:9f16c8e0a4b34d7f8e2c5a6b7d8e9f01",
+          "tag:redline-rig"
+        ]
+      }
+    },
+    "kit_loader_built": {
+      "label": "kit loader built per buildLoaderFile",
+      "sample": "kit_loader_built.exe",
+      "sha256": "02b7f5d129254846b494e76292b28ed597cf43f156b013fa7ee811a2f613052a",
+      "exit": 0,
+      "identified": true,
+      "variant": "Remus kit loader (LOADER1 tail config)",
+      "config": {
+        "behavior": "downloads the pointed build to %TEMP%\\svc_<ticks>.exe, runs it, deletes the file (per the kit's LOADER.md)",
+        "download_api": "URLDownloadToFile (urlmon)",
+        "download_url": "http://cdn.remusdownloads.to/collector/download/8f31a2",
+        "file_name": "setup"
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "gates": [
+          "http://cdn.remusdownloads.to/collector/download/8f31a2"
+        ]
+      }
+    },
+    "native_63b85297": {
+      "label": "native_63b85297",
+      "sample": "63b85297a50a9358ef6e9325b39eda86db388777d1cfcddc27fa119994fbf9fb.exe",
+      "sha256": "63b85297a50a9358ef6e9325b39eda86db388777d1cfcddc27fa119994fbf9fb",
+      "exit": 0,
+      "identified": true,
+      "variant": "native Remus core build (MSVC x64, runtime-decrypted config)",
+      "config": {
+        "antivm": "cpuid leaf 0x40000000 hypervisor-census check (KVM/QEMU/VMware/VBox/Xen ECX signatures per Gen)",
+        "build_id_hex": "4cccd6522cb4bf3c20e7fb452fcfeb9c",
+        "config_blob_at": "0x344f0",
+        "config_blob_hex": "086acf09cd94be4765314b12df54ad07785b7c2caf8d6ce448fd400c6059f4d864a9d4fecf15d8f300000000000000005622ab5ca5beb552a769743f9c71b2f0c83cbb9102bea3000e21ec4590825c19c4a6ee69706d59cfed525be9fe2e359b08535db95c658b14e8b219c07b23998aeb8179de4ab3a12ea0fb9e64a3718f80cee300c46b7484ececc4003f2f67159db35f82d05255e3a949ae847fe6fcae81fc9568db36eef346ba4e95555976b819ff93405bfd2fa84bdcdcd117e240f1906dea53c818004ca3272c1fa53cbe95cb7bad01f309bbff206435f8e59632d1524d2ae8a2b445eed277605383b3c81565",
+        "config_blob_len": 240,
+        "cpuid_40000000_at": "0x1a54",
+        "marker_layout": "0x7fffffff mask table + Mersenne Twister 0x9908b0df constant table (the random hidden-desktop-name generator per Gen Threat Labs), immediately preceding the per-build encrypted config region in .rdata",
+        "mt19937_marker_at": "0x344d0",
+        "overlay_pairs": 768,
+        "overlay_size": 12288,
+        "sections": [
+          ".text(v 0x32bb6/r 0x32c00)",
+          ".rdata(v 0x249a/r 0x2600)",
+          ".data(v 0x632c/r 0x6200)",
+          ".reloc(v 0x17e4/r 0x1800)"
+        ],
+        "visible_import_dlls": [
+          "ADVAPI32.dll",
+          "USER32.dll",
+          "KERNEL32.dll"
+        ]
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "other": [
+          "build_id:4cccd6522cb4bf3c20e7fb452fcfeb9c"
+        ]
+      }
+    },
+    "native_df6ca804": {
+      "label": "native_df6ca804",
+      "sample": "df6ca804f754a886446cb6bb2de21fdc5fdeca5baffcabb1b16fe16432cdaf92.exe",
+      "sha256": "df6ca804f754a886446cb6bb2de21fdc5fdeca5baffcabb1b16fe16432cdaf92",
+      "exit": 0,
+      "identified": true,
+      "variant": "native Remus core build (MSVC x64, runtime-decrypted config)",
+      "config": {
+        "antivm": "cpuid leaf 0x40000000 hypervisor-census check (KVM/QEMU/VMware/VBox/Xen ECX signatures per Gen)",
+        "build_id_hex": "0a560b70922e211d7ea248b968479daa",
+        "config_blob_at": "0x344f0",
+        "config_blob_hex": "ee8b68dc7a8f34b20bdc2adec384d34e4e394acd3fb510727f77e58399955cbda78cd53bf5e145670000000000000000131f9fd3678aaf5cce4e055c5a9221855e45d18e9d64de0035d1134db0420dfbb8bf4e414dab63cca393920cfa552526e049d68e129fac33f8e319e56b52931ff4225fe32a1bd1be600737b65ffbf27e1b4608a80025f0ffe68a3064109687e8a4b0060b0d0bbb871c4eeaaebfb5a45f03094890511e5b0970f2859e363583fe0dde1aff68533af058587f4b746fa298df760089f691f1c7e5acf29f03b7d7efd69183d2db501cdbc8a1c6d4a4e09977357154125b2aba460a15f9117cf0e0db",
+        "config_blob_len": 240,
+        "cpuid_40000000_at": "0x1a54",
+        "marker_layout": "0x7fffffff mask table + Mersenne Twister 0x9908b0df constant table (the random hidden-desktop-name generator per Gen Threat Labs), immediately preceding the per-build encrypted config region in .rdata",
+        "mt19937_marker_at": "0x344d0",
+        "overlay_pairs": 769,
+        "overlay_size": 12288,
+        "sections": [
+          ".text(v 0x32bb6/r 0x32c00)",
+          ".rdata(v 0x249a/r 0x2600)",
+          ".data(v 0x632c/r 0x6200)",
+          ".reloc(v 0x17e4/r 0x1800)"
+        ],
+        "visible_import_dlls": [
+          "ADVAPI32.dll",
+          "USER32.dll",
+          "KERNEL32.dll"
+        ]
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "other": [
+          "build_id:0a560b70922e211d7ea248b968479daa"
+        ]
+      }
+    },
+    "native_crypter_870f7eb8": {
+      "label": "native_crypter_870f7eb8",
+      "sample": "870f7eb8dc97a021545d1c1e5dd20bc4268635f0e85f060280a94787558dcbcc.exe",
+      "sha256": "870f7eb8dc97a021545d1c1e5dd20bc4268635f0e85f060280a94787558dcbcc",
+      "exit": 0,
+      "identified": true,
+      "variant": "native Remus core build (MSVC x64, runtime-decrypted config)",
+      "config": {
+        "antivm": "cpuid leaf 0x40000000 hypervisor-census check (KVM/QEMU/VMware/VBox/Xen ECX signatures per Gen)",
+        "build_id_hex": "6fe3697bdd02802edd4ab2cb8d2299f4",
+        "config_blob_at": "0x344f0",
+        "config_blob_hex": "ca03fc1005b4ef0e489e0ddcd18830c9330d24d0b652e855b3a0b24d3633b584a3858ddc927562030000000000000000a38af39c9023eb34e944d1c36e35956b50968f8362004bec2b18f16d00e64794493d6b5b97e48076d7b628a2825eb9714bc1973f7ada146446ff199de0fc18daac7eb36013b891d59986de52371875a03ab200c638205a99f465af8e82a3ce3e1ba3cc82dac9e035bd08901b280084f2c4d32683ee27f280e633b3d95777ca540ab3fb66278c0bb5083a8d452037b77cf51a961ba100d16e10de81f47ad3fbd73c32962e8ca247e8f415f2106a0d39242ea3ca158bf4e9352612c4f5491b66da",
+        "config_blob_len": 240,
+        "cpuid_40000000_at": "0x1a54",
+        "delivery_form": "appended-section crypter (entry redirected, core .text intact)",
+        "marker_layout": "0x7fffffff mask table + Mersenne Twister 0x9908b0df constant table (the random hidden-desktop-name generator per Gen Threat Labs), immediately preceding the per-build encrypted config region in .rdata",
+        "mt19937_marker_at": "0x344d0",
+        "overlay_pairs": 563,
+        "overlay_size": 22528,
+        "sections": [
+          ".text(v 0x33000/r 0x32c00)",
+          ".rdata(v 0x3000/r 0x2600)",
+          ".data(v 0x7000/r 0x6200)",
+          ".Q2KuH(v 0x7a000/r 0x79e00)",
+          ".yJA0E(v 0x5000/r 0x3000)",
+          ".uZF7N(v 0x161000/r 0x161000)",
+          ".reloc(v 0x1000/r 0x200)"
+        ],
+        "visible_import_dlls": [
+          "ADVAPI32.dll",
+          "USER32.dll",
+          "KERNEL32.dll"
+        ]
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "other": [
+          "build_id:6fe3697bdd02802edd4ab2cb8d2299f4"
+        ]
+      }
+    },
+    "ctf1_crypter_b116218d": {
+      "label": "ctf1_crypter_b116218d",
+      "sample": "b116218d66d4651948c4efdb0c0dd8aa7f8a51d84bb655bbcf70672555a53b38.exe",
+      "sha256": "b116218d66d4651948c4efdb0c0dd8aa7f8a51d84bb655bbcf70672555a53b38",
+      "exit": 0,
+      "identified": true,
+      "variant": "'Backup Helper' CTF1 crypter -> Remus campaign payload",
+      "config": {
+        "aead_key_hex": "7186308feab4cff1b40cc726baa95ca3c432af8f48ddda1f234f3e36b6c689ab",
+        "aead_nonce_hex": "00000000809a9db8e4df344c",
+        "container_mode": 0,
+        "image_size": 248320,
+        "inner_payload_head": "aa4d5a780001000000040001001b4010",
+        "inner_payload_sha256": "a27f6f0b703e899b5ac807f827ddebb19779efa4580d639a1c3e289250b3b578",
+        "key_b_hex": "6ad54bc1068aed7b3c8d7c7f768eac43e433e87f8ef58b3565eff267b8e3575e",
+        "master_key_at": "0x6a90 (rdata)",
+        "master_key_hex": "07ec402da78515618090e6e1c13e5bee959eef0000f2b578f465ed0588b9ba6a",
+        "nonce1_hex": "d1d46a750b029bfefcfa8725",
+        "payload_size": 135490,
+        "poly1305_tag_verified": true,
+        "verify_hexmask": true,
+        "verify_keyblock": true
+      },
+      "artifact_sha256": "a27f6f0b703e899b5ac807f827ddebb19779efa4580d639a1c3e289250b3b578",
+      "iocs": {}
+    },
+    "go_tool_3efb4e69": {
+      "label": "go_tool_3efb4e69",
+      "sample": "3efb4e694a0b405f236f4aeac06d1419795858710be62fc85ece2444e6ee9f2e.exe",
+      "sha256": "3efb4e694a0b405f236f4aeac06d1419795858710be62fc85ece2444e6ee9f2e",
+      "exit": 0,
+      "identified": true,
+      "variant": "Go campaign tool (obfuscated, self-signed Authenticode)",
+      "config": {
+        "authenticode_overlay_size": 8104,
+        "cert_notafter": "271203050922Z",
+        "cert_notbefore": "261126050922Z",
+        "cert_subject_cn": "Nova Sphere Holdings",
+        "go_version": "go1.21.9",
+        "main_symbol_census": 125,
+        "module_path": "NovaSphereHoldings",
+        "obfuscated_main_symbols": true,
+        "trimpath": true
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "other": [
+          "cert-cn:Nova Sphere Holdings"
+        ]
+      }
+    },
+    "go_tool_45e30b8c": {
+      "label": "go_tool_45e30b8c",
+      "sample": "45e30b8c4d22f2d2d83a07f8e067464a2f77b1ee818128992ca3aaf06eb24c10.exe",
+      "sha256": "45e30b8c4d22f2d2d83a07f8e067464a2f77b1ee818128992ca3aaf06eb24c10",
+      "exit": 0,
+      "identified": true,
+      "variant": "Go campaign tool (obfuscated, self-signed Authenticode)",
+      "config": {
+        "authenticode_overlay_size": 8104,
+        "cert_notafter": "271202171245Z",
+        "cert_notbefore": "261125171245Z",
+        "cert_subject_cn": "Iron Grid Solutions",
+        "go_version": "go1.21.9",
+        "main_symbol_census": 143,
+        "module_path": "IronGridSolutions",
+        "obfuscated_main_symbols": true,
+        "trimpath": true
+      },
+      "artifact_sha256": null,
+      "iocs": {
+        "other": [
+          "cert-cn:Iron Grid Solutions"
+        ]
+      }
+    },
+    "injector_dll_15876227": {
+      "label": "injector_dll_15876227",
+      "sample": "158762279441d1e8448879227df8a6528abf33e62f8c3ff860f878125c818893.exe",
+      "sha256": "158762279441d1e8448879227df8a6528abf33e62f8c3ff860f878125c818893",
+      "exit": 0,
+      "identified": false,
+      "variant": "",
+      "config": {},
+      "artifact_sha256": null,
+      "iocs": {}
+    }
+  },
+  "negative": [
+    {
+      "sample": "kit stel.exe template (no tail)",
+      "exit": 0,
+      "identified": false,
+      "note": "boundary: pre-build template, reader magic present, no config appended"
+    },
+    {
+      "sample": "kit loader.exe template (no tail)",
+      "exit": 0,
+      "identified": false,
+      "note": "boundary: pre-build template"
+    },
+    {
+      "sample": "kit patcher.exe",
+      "exit": 0,
+      "identified": false,
+      "note": "panel-side tool, no Remus markers"
+    },
+    {
+      "sample": "unpacked CTF1 inner image (raw)",
+      "exit": 0,
+      "identified": false,
+      "note": "header-mangled PE (MZ at +1, no e_lfanew); not a parseable PE"
+    },
+    {
+      "sample": "cross-family negatives (Mystic 6, Oksi 5, Raccoon v2 4, ACR/Meta/RedLine)",
+      "identified": false,
+      "note": "0 fires (extractor + YARA)"
+    }
+  ],
+  "yara": {
+    "suite": "rules/remusstealer_suite.yar",
+    "rules": [
+      "RemusStealer_Suite (w3)",
+      "RemusStealer_Go_Campaign_Tool (w2)",
+      "RemusStealer_Suite_Support (w1)"
+    ],
+    "positives": {
+      "kit_stub_built": "RemusStealer_Suite + Support",
+      "kit_loader_built": "RemusStealer_Suite + Support",
+      "kit_stel_template": "RemusStealer_Suite + Support",
+      "kit_loader_template": "RemusStealer_Suite",
+      "native_63b85297": "RemusStealer_Suite",
+      "native_df6ca804": "RemusStealer_Suite",
+      "native_crypter_870f7eb8": "RemusStealer_Suite",
+      "ctf1_crypter_b116218d": "RemusStealer_Suite",
+      "go_tool_3efb4e69": "RemusStealer_Go_Campaign_Tool",
+      "go_tool_45e30b8c": "RemusStealer_Go_Campaign_Tool"
+    },
+    "fp_scan": "0 fires across extractors/ + tools/ + testdata/ (3,052 files) and all cross-family negatives",
+    "boundary": "injector DLL 15876227 deliberately not claimed (no family anchor)"
+  },
+  "pipeline": {
+    "binary": "killstealers-linux-amd64 0.3.6",
+    "classification": "Remus Stealer on 7/8 corpus samples + kit builds; injector DLL unclassified (boundary)",
+    "negatives": "sample_tests RedLine.exe.bin still classifies RedMeta (unrelated family, no interference)"
+  },
+  "byte_verified_claims": {
+    "ctf1_master_key": "07ec402da78515618090e6e1c13e5bee959eef0000f2b578f465ed0588b9ba6a (rdata 0x6a90)",
+    "ctf1_key_b": "6ad54bc1068aed7b3c8d7c7f768eac43e433e87f8ef58b3565eff267b8e3575e (derived, both check blocks pass)",
+    "ctf1_aead_key": "7186308feab4cff1b40cc726baa95ca3c432af8f48ddda1f234f3e36b6c689ab (raw-ChaCha KDF, words 0-3+12-15)",
+    "ctf1_poly1305_tag": "9ecf68e2de31cad64a6706be4cc5e444 (verified)",
+    "native_build_ids": [
+      "4cccd6522cb4bf3c20e7fb452fcfeb9c",
+      "6fe3697bdd02802edd4ab2cb8d2299f4"
+    ],
+    "native_marker": "0x7fffffff x4 + 0x9908b0df x4 at .rdata+0x14d0 (all three native builds)"
+  }
+}

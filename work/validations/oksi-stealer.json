@@ -1,0 +1,120 @@
+{
+  "family": "OksiStealer",
+  "round": "v0.3.5",
+  "material": [
+    {
+      "path": "corpus native MSVC C++ core (2020-07)",
+      "sha256": "1214ecff163eb393c89cdf5d4623b40eae8150af6ec578bbb26a535b66af822a",
+      "role": "the stealer core; 312 base64+RC4 config strings"
+    },
+    {
+      "path": "corpus Getrix-virtualizer .NET form (2022-01)",
+      "sha256": "03c7d0b8c8367c4e83f98b05895aba07b794910b68e83a702bf5ae5bb3e7e16d",
+      "role": "Getrix VM runtime + ATM-themed forms"
+    },
+    {
+      "path": "corpus obfuscated .NET application (2021-12)",
+      "sha256": "6e41fff4d9580d662f41a2204af6713baaa1a93e37df719bdd7ddd7613c2ff90",
+      "role": "YoutubeDesktop/RangeManag form"
+    },
+    {
+      "path": "corpus VB6 crypter wrapper (2021-10)",
+      "sha256": "0239bcbfae35cdefd367a9dc269287c92b666743018e45f6265495b43fbbb27c",
+      "role": "delivery form (boundary: CryptDeriveKey layer, no Oksi-specific anchor)"
+    },
+    {
+      "path": "corpus IExpress SFX wrapper (2013 stub)",
+      "sha256": "80199402b66d52742db427b0a59c869d3629e2b503c8e84b0d17789db414c352",
+      "role": "delivery form (boundary: corrupted-CAB packager, no Oksi-specific anchor)"
+    }
+  ],
+  "extractor": "toolsrc/oksiextractor (extractors/OksiStealer + .exe)",
+  "positive": {
+    "sample": "1214ecff163eb393c89cdf5d4623b40eae8150af6ec578bbb26a535b66af822a",
+    "exit": 0,
+    "identified": true,
+    "rc4_key": "056139954853430408",
+    "gates": [
+      "%s/main.php",
+      "de4mon-p4nel.site/oski/"
+    ],
+    "build_tokens": [
+      "1BEF0A57BE110FD467A"
+    ],
+    "strings_decrypted": 307,
+    "semantic_confirms": 4,
+    "config_buckets": {
+      "sql_statements": 6,
+      "registry_keys": 24,
+      "target_paths": 27,
+      "dynamic_api_names": 35,
+      "file_names": 30
+    },
+    "other_corpus_positives": [
+      {
+        "sample": "03c7d0b8c8367c4e\u2026",
+        "exit": 0,
+        "identified": true,
+        "variant": null
+      },
+      {
+        "sample": "6e41fff4d9580d66\u2026",
+        "exit": 0,
+        "identified": true,
+        "variant": null
+      }
+    ]
+  },
+  "negative": [
+    {
+      "sample": "VB6 crypter wrapper (corpus delivery form)",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "IExpress SFX wrapper (corpus delivery form)",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Mystic morphed build",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Raccoon v2 VB6 crypter",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Raccoon v2 .NET crypter",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "acr_amatera.dll.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Meta.exe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "RedLine.exe.bin",
+      "exit": 0,
+      "identified": false
+    }
+  ],
+  "yara": {
+    "suite": "rules/oksistealer_suite.yar",
+    "positive_hits": [
+      "OksiStealer_Suite (native core)",
+      "OksiStealer_Suite_Support (Getrix + YoutubeDesktop forms)"
+    ],
+    "corpus_fp_scan": "extractors/ + tools/ + testdata/ recursively (3046 files): 0 identification fires"
+  },
+  "boundary": "the VB6 crypter and IExpress SFX wrappers carry no Oksi-specific static anchor (shared campaign tooling) and are not claimed; the Getrix VM bytecode and the obfuscated YoutubeDesktop logic are identified but not devirtualized",
+  "generated": "2026-12-17T14:07:55Z"
+}

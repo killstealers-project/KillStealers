@@ -1,0 +1,47 @@
+{
+  "family": "ThunderKitty",
+  "round": "v0.4.5",
+  "date": "2026-12-19",
+  "method": "static only; nothing executed, interpreted or emulated (public source github.com/TaxMachine/ThunderKitty analyzed as text; PE-form rules validated against an inert synthetic PE built with the repo's own fixturegen PE-builder skeleton - marker strings only, no code - kept out of the shipped fixture corpus)",
+  "material": [
+    {
+      "path": "main_gui.go (the Fyne builder)",
+      "sha256": "source tree",
+      "role": "the builder: ThunderKitty Builder window, Grabber/Trollware/File Pumper tabs, the embedded stub template (telebottoken/telechatid %s stamp-in, %t switches), plain 'go build main.go', the zero-pad pumper"
+    },
+    {
+      "path": "utils/ (13 files)",
+      "sha256": "source tree",
+      "role": "the stub surface: 37 Chromium + 10 Gecko browser path maps, SQLite file:%s?mode=ro&immutable=1, Local State os_crypt + CryptUnprotectData masterkey, the Gecko NSS PBE decryptor, the GoDefender anti-VM battery (incl. TriageDetection), Defender.Disable via the EvilBytecode defenderstuff.ps1 iex download, Add-MpPreference -ExclusionPath drop, the AMSI+ETW PowerShellPatcher (PatchAmsi 31 C0 C3 over AmsiScanBuffer; PatchEtwEventWrite over ntdll EtwEventWrite), the fake-error MessageBoxW pair, DisableTaskMgr registry value, reagentc.exe /disable, localhost:6969/yoink dev sink, Telegram sendDocument"
+    },
+    {
+      "path": "inert synthetic PE (thunderkitty_stub_synth.bin)",
+      "sha256": "recorded at validation time",
+      "role": "the PE-form validation artifact: the verified source literals (module-path function names, template constants, trollware wide strings, delivery URL, AMSI/ETW names) embedded in the repo's fixturegen PE skeleton; no code, nothing executes"
+    }
+  ],
+  "positive_results": {
+    "yara": {
+      "synthetic stub": ["ThunderKitty_Stub_ID (w3)", "ThunderKitty_Support (w1)"],
+      "sources": ["ThunderKitty_Builder_Source (w1): main_gui.go, browsers.go"],
+      "non_identifying": "utils/telegramsend/send_to_telegram.go is shared Telegram boilerplate with zero kit-specific bytes - honestly not identified"
+    },
+    "extractor": {
+      "synthetic stub": "identified (variant builder on the synthetic that also carries the Fyne labels; the stub path alone yields variant stub): module + grabber + anti-vm + the full literal battery; telegram token/chat id recovered from the string tables when a built stub carries them",
+      "main_gui.go": "identified (variant source): the embedded stub template reported as a component"
+    }
+  },
+  "negative_controls": {
+    "yara": "608 negatives scanned (repo fixtures, sample_tests, all shipped extractor binaries, both pipeline binaries, system files, the full NeedleStealer and ASK Stealer corpora) - 0 fires",
+    "yara_self_match": "0 (anchors XOR-hex-encoded in the extractor source)",
+    "extractor": "713 negatives - 0 identification fires; source variants guarded by the printable-body check"
+  },
+  "cross_family_qa": [
+    {
+      "issue": "generic Telegram constants (sendDocument, the api.telegram.org base) appear across many families' binaries and the compiled extractors of sibling families",
+      "fix": "never decisive alone: the Stub_ID requires the ThunderKitty-Grabber module path + the grabber/anti-VM wrapper + 3 of the kit-own literal battery; the support rule requires 4 of 9 kit-specific literals (fake-error pair, defender URL, yoink, AMSI/ETW, reagentc, GoDefender)"
+    }
+  ],
+  "scope_note": "source-only kit (no MalwareBazaar samples at collection time): the repo's established synthetic-coverage scope (as with the Vidar/Penumbra rounds); the first live sample will confirm the PE conjunctions end to end",
+  "nothing_executed": true
+}

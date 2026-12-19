@@ -1,0 +1,134 @@
+{
+  "family": "MysticStealer",
+  "round": "v0.3.5",
+  "material": [
+    {
+      "path": "corpus morphed MSVC x86 build (2023-03)",
+      "sha256": "47439044a81b96be0bb34e544da881a393a30f0272616f52f54405b4bf288c7c",
+      "role": "classic morphed build, PDB G:\\Projects\\stealer\\oGnSUE7arNOZser\\tmp_compiler\\output.pdb"
+    },
+    {
+      "path": "corpus morphed MSVC x86 build (2023-09)",
+      "sha256": "224cb722a3b940c564dd0f4e6347776a6ebd2ce4d1ce898cc16769a8ec079b1a",
+      "role": "modified-XTEA C2 generation"
+    },
+    {
+      "path": "corpus MSVC debug build (2023-09)",
+      "sha256": "9bdb51905b1eac04722007ffcc4a86f1bd84b618ca2610580e01acd21b98cdcb",
+      "role": "same-day debug companion (Project7/scammymamont)"
+    },
+    {
+      "path": "corpus MinGW-w64 GCC 13.2 x64 build (2023-11)",
+      "sha256": "07b63c04cd2b6532b892368ef2b393b6b02f9ba659265c6efb3f81a1ac5089f3",
+      "role": "x64 loader generation, DWARF intact"
+    },
+    {
+      "path": "corpus MinGW-w64 GCC 13.2 x64 build (2023-11)",
+      "sha256": "16861f7993bf2cab2d0248f22b6930810307b3618f33d888d9a0ca4b531962f1",
+      "role": "x64 loader generation, DWARF intact"
+    },
+    {
+      "path": "corpus IExpress SFX delivery wrapper",
+      "sha256": "b21e7466fc95919c4c1231471b251cda97fda84d40c80025dc6d7158dd248172",
+      "role": "delivery form (boundary: corrupted-CAB packager, no Mystic-specific anchor)"
+    }
+  ],
+  "extractor": "toolsrc/mysticextractor (extractors/MysticStealer + .exe)",
+  "positive": {
+    "sample": "224cb722a3b940c564dd0f4e6347776a6ebd2ce4d1ce898cc16769a8ec079b1a",
+    "exit": 0,
+    "identified": true,
+    "c2_endpoints": [
+      "http://138.201.200.124"
+    ],
+    "xtea_constants": [
+      "3d7965ba 38dbbd97 45c6f3ac f9a0ef90 (K3 subtracted)",
+      "3d7965ba 38dbbd97 45c6f3ac f9a0ef90 (K3 subtracted)",
+      "3d7965ba 38dbbd97 45c6f3ac f9a0ef90 (K3 subtracted)"
+    ],
+    "stack_strings_recovered": 10,
+    "stack_strings_sample": [
+      "%ls [%ls %d] %\ufffd",
+      "Gonna grab telegrab\n",
+      "..\\stealer\\geckobrowsers.cpp",
+      "HandleGeckoBrowserF",
+      "There's shellcode to launch. Gonna load it\ufffd",
+      "Email:7"
+    ],
+    "other_corpus_positives": [
+      {
+        "sample": "47439044a81b96be\u2026",
+        "exit": 0,
+        "identified": true,
+        "variant": "morphed MSVC C build (Mystic stealer client)"
+      },
+      {
+        "sample": "9bdb51905b1eac04\u2026",
+        "exit": 0,
+        "identified": true,
+        "variant": "same-generation MSVC debug build (Project7 / scammymamont)"
+      },
+      {
+        "sample": "07b63c04cd2b6532\u2026",
+        "exit": 0,
+        "identified": true,
+        "variant": "MinGW-w64 x64 generation (GCC 13.2, DWARF intact)"
+      },
+      {
+        "sample": "16861f7993bf2cab\u2026",
+        "exit": 0,
+        "identified": true,
+        "variant": "MinGW-w64 x64 generation (GCC 13.2, DWARF intact)"
+      }
+    ]
+  },
+  "negative": [
+    {
+      "sample": "IExpress SFX wrapper (corpus delivery form)",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Oksi native core",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Raccoon v2 .NET crypter",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Raccoon v2 unpacked inner payload",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "acr_amatera.dll.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Meta.exe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "RedLine.exe.bin",
+      "exit": 0,
+      "identified": false
+    }
+  ],
+  "yara": {
+    "suite": "rules/mysticstealer_suite.yar",
+    "positive_hits": [
+      "MysticStealer_Suite (5/6 corpus builds)"
+    ],
+    "support_hits": [
+      "MysticStealer_Suite_Support"
+    ],
+    "corpus_fp_scan": "extractors/ + tools/ + testdata/ recursively (3046 files): 0 identification fires"
+  },
+  "boundary": "the full feature configuration is C2-delivered (RC4 key exchange after the 0x946F19B5 hello); the March-2023 build's C2 hides behind a stack-string loop shape the decoder does not cover; the MinGW x64 .data payload table is not decrypted; the IExpress SFX (corrupted-CAB packager shared with the Oksi campaign) is not claimed",
+  "generated": "2026-12-17T14:07:55Z"
+}

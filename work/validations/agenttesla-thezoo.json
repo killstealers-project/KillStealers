@@ -1,0 +1,119 @@
+{
+  "family": "AgentTesla",
+  "round": "v0.3.4",
+  "material": [
+    {
+      "path": "theZoo malware/Binaries/Win32.AgentTesla.zip (password: infected)",
+      "sha256": "699ec052ecc898bdbdafea0027c4ab44c3d01ae011c17745dd2b7fbddaa077f3",
+      "role": "VB.NET crypter delivery stub"
+    }
+  ],
+  "extractor": "toolsrc/agentteslaextractor (extractors/AgentTesla + .exe)",
+  "positive": {
+    "sample": "699ec052ecc898bdbdafea0027c4ab44c3d01ae011c17745dd2b7fbddaa077f3",
+    "exit": 0,
+    "identified": true,
+    "seed_len": 185,
+    "seed_ascii_prefix": "GEMR2VF4LN4UCIN9OSUJI7OGFM5MY1OO",
+    "call_sites_recovered": 7,
+    "recovered_strings": [
+      "System.Reflection.Assembly",
+      "GetEntryAssembly",
+      "System.Activator",
+      "CreateInstance",
+      "System.Resources.ResourceManager",
+      "Bmf.Resources",
+      "GetObject"
+    ],
+    "resource_name": "Bmf.Resources.resources",
+    "resource_size": 241618,
+    "resource_object_array": true,
+    "embedded_image": "PNG 219125 bytes at resource+0x57dc",
+    "artifacts": [
+      "AgentTesla_carrier_image.png",
+      "AgentTesla_resource_Bmf.bin"
+    ]
+  },
+  "negative": [
+    {
+      "sample": "acr_amatera.dll.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "acr_crypter2025.exe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "aura_stealer.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "clean_go.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "clean_msvc_hello.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "meta_stub.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "not_a_pe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "redline_confuserex2.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "formbook.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "formbook.cleaned.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "formbook_dropped.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "formbook_2020.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "108156ae3609706003c6cefd6335c554_JaffaCakes118",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "library_FluentValidation.4.sg",
+      "exit": 0,
+      "identified": false
+    }
+  ],
+  "yara": {
+    "suite": "rules/agenttesla_suite.yar",
+    "positive_hits": [
+      "AgentTesla_Suite",
+      "AgentTesla_Suite_Support"
+    ],
+    "corpus_fp_scan": "extractors/ + tools/ + testdata/ recursively: 0 identification fires"
+  },
+  "boundary": "operator config lives in the reflection-loaded inner payload (System.Object[] resource + PNG carrier); not statically present in the stub bytes - documented",
+  "generated": "2026-12-16T20:20:26Z"
+}

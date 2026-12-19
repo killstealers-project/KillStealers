@@ -1,0 +1,61 @@
+killstealers 0.1.0 - static pipeline (the sample will not be executed)
+[i] YARA engine: yara-cli (yara)
+
+--------------------
+-- File PE Triage --
+Hash        : 2f4c112b9970f951783789650f60842a83282a67fbeb738f64401d2d3f794e1e
+Imphash     : 2916dda3c80b39a540b60c072a91a915
+Language    : .NET (C#/VB.NET), CLR v4.0.30319 (high: AnyCPU, metadata v4.0.30319)
+Entropy     : 2.32
+Flags       : x86+x64 UNSIGNED ASLR DEP STRIPPED-DEBUG
+--------------------
+
+--------------------
+Detect-It-Easy Output :
+[DIE: unavailable - diec not found in tools dir or PATH]
+
+--------------------
+Checking for generic obfuscation/packing rules :
+
+ConfuserEx detected!
+ConfuserEx2 detected!
+--------------------
+
+--------------------
+running ConfuserEx2-Unpacker (tools/CE2-Unpacker.exe)
+
+[stub-ce2] simulating ConfuserEx2 de-protection on /home/z/my-project/killstealers/testdata/fixtures/redline_confuserex2.bin (3072 bytes)
+[stub-ce2] scrubbed 3 marker occurrence(s)
+[stub-ce2] wrote /tmp/killstealers-unpack-01-4091168160/redline_confuserex2_unpacked.bin (3072 bytes)
+KSUNPACK:OUTPUT:/tmp/killstealers-unpack-01-4091168160/redline_confuserex2_unpacked.bin
+--------------------
+[i] working sample is now /tmp/killstealers-unpack-01-4091168160/redline_confuserex2_unpacked.bin
+[i] re-scanning unpacked output for further generic packers
+[i] no further generic packer/obfuscator signatures matched
+
+--------------------
+Family YARA scoring :
+
+  RedMeta          :  17  (rules: META_STUB_CLUSTER, REDLINE_MARKER_INTERLEAVE_STRINGS, REDLINE_STUB_CLUSTER, REDLINE_STUB_HIGH_CONF, REDMETA_BOUNCYCASTLE_AESGCM_STACK, REDMETA_STRING_DECRYPT_CLASS, REDMETA_WCF_C2_PROTOCOL)
+--------------------
+
+--------------------
+running extractors/RedMetaSuite.exe
+
+[stub] RedMetaSuite extractor stand-in
+[stub] sample: /tmp/killstealers-unpack-01-4091168160/redline_confuserex2_unpacked.bin
+[stub] NOTE: this is the shipped stub - canned IOCs from the rule suites, no sample parsing.
+[stub] wrote RedMetaSuite_extractor_output.json (509 bytes)
+KSEXTRACT:JSONFILE:RedMetaSuite_extractor_output.json
+[i] extractor wrote RedMetaSuite_extractor_output.json
+--------------------
+
+--------------------
+-- KillStealers Summary --
+Sample      : /home/z/my-project/killstealers/testdata/fixtures/redline_confuserex2.bin
+Working     : /tmp/killstealers-unpack-01-4091168160/redline_confuserex2_unpacked.bin
+Family      : RedMeta (score 17)
+Extractor   : extractors/RedMetaSuite (exit 0)
+Unpack chain: ConfuserEx2->redline_confuserex2_unpacked.bin (1 step(s))
+--------------------
+[i] JSON report written to /tmp/demo.json

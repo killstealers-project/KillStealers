@@ -1,0 +1,90 @@
+{
+  "family": "StormKitty",
+  "round": "v0.4.5",
+  "date": "2026-12-19",
+  "method": "static only; nothing executed, interpreted or emulated (six MalwareBazaar AES archives with the standard infected password extracted via pyzipper; analysis via pefile/dnfile byte scans, yara-python 4.5.4 for rule parity, and the round's own extractor incl. the PBKDF2/AES config decryption and the FieldRVA key recovery)",
+  "material": [
+    {
+      "path": "4b25fa167392d8e4365d2f3c787db1c974ccb8fd13d2ad1099b69db1f62c03f7.exe",
+      "sha256": "4b25fa167392d8e4365d2f3c787db1c974ccb8fd13d2ad1099b69db1f62c03f7",
+      "role": "classic Neko-era StormKitty stub build (109 KB, namespaces StormKitty.Implant/StormKitty.Telegram/Stealer.*, CRYPTED/ENCRYPTED config, LimerBoy PBKDF2 chain); full config decrypted: Telegram token 7626494590:AAHbSoErH6_..., chat id -4774836968, clipper wallets BTC/ETH/XMR/XRP/LTC/BCH, XLM left as the unbuilt placeholder"
+    },
+    {
+      "path": "167088d803d1296a25225996447a064fb78a7c0779b8876125724ee66ce627de.exe",
+      "sha256": "167088d803d1296a25225996447a064fb78a7c0779b8876125724ee66ce627de",
+      "role": "AppHelper-generation build (AppCore.exe, 185 KB; Collector/Swapper/KeyLog/AppHelper namespaces, IElevator battery, KeePassDump, RemoteControl/SecondStage, Add-MpPreference drops, httpdebugger lifters, api.anonfilesnew.com exfil); rekeyed StringsCrypt recovered statically (password AppHelper/3f91261f7b4b4f6a948e, salt 8e452674fc6c3d5afb3a1859821fc6db) and the full config decrypted: Telegram token 8813953757:AAHbLwK_..., chat id -5360484904, Discord webhook, clipper wallets BTC/ETH/XLM/LTC/BCH, AnonFiles key"
+    },
+    {
+      "path": "7eef7f970e715511722f09a3af6e503432e376542faa9386da6693ea2fb78f0a.exe",
+      "sha256": "7eef7f970e715511722f09a3af6e503432e376542faa9386da6693ea2fb78f0a",
+      "role": "second AppHelper-generation build of the same campaign (byte-distinct, decrypts to the identical operator configuration)"
+    },
+    {
+      "path": "d96d55fb0c096732fda36e0e0273405b5ec62ce998fd956e76bf11aa460b4de0.exe",
+      "sha256": "d96d55fb0c096732fda36e0e0273405b5ec62ce998fd956e76bf11aa460b4de0",
+      "role": "corpus NON-TARGET: tiny .NET stage-1 (12.8 KB) referencing qt5bafkg.exe; carries no StormKitty bytes - documented, must not identify"
+    },
+    {
+      "path": "2e6bcea6204c452c51828b3c6e1a483902e5044d706921314124fbe634cf1be9.exe / f7571dba90ce0f8868bc606406bd07b50638706ebd70df7c44fbb103fc44d936.exe",
+      "sha256": "2e6bcea6204c452c51828b3c6e1a483902e5044d706921314124fbe634cf1be9 / f7571dba90ce0f8868bc606406bd07b50638706ebd70df7c44fbb103fc44d936",
+      "role": "corpus NON-TARGETS: protector-packed natives (kernel32-only imports, _RDATA/.retplne/.gxfg Rust/linker artifacts, 8.0-entropy bodies; the 7 MB build masquerades as Microsoft Sync Center mobsync.exe); payloads not recoverable statically, no family bytes - documented, must not identify"
+    },
+    {
+      "path": "MLX15/StormKitty public source mirror (stub/Neko tree)",
+      "sha256": "per-file",
+      "role": "the classic stub C# source: config.cs placeholder scheme, StringsCrypt.cs PBKDF2/AES chain (password = the LimerBoy/StormKitty ASCII URL, fixed salt), the full module surface"
+    }
+  ],
+  "positive_results": {
+    "yara": {
+      "4b25fa16": [
+        "StormKitty_Stub_NekoGen_ID (w3)",
+        "StormKitty_Stub_Support (w1)"
+      ],
+      "167088d8": [
+        "StormKitty_AppHelper_ID (w3)",
+        "StormKitty_Stub_Support (w1)"
+      ],
+      "7eef7f97": [
+        "StormKitty_AppHelper_ID (w3)",
+        "StormKitty_Stub_Support (w1)"
+      ],
+      "sources": [
+        "StormKitty_Source (w1): Program.cs, config.cs, StringsCrypt.cs"
+      ],
+      "pipeline_scoring": "StormKitty 4 (classic), 4 (both AppHelper builds); residuals: AgentTesla w1 x3, MeltStealer_Suite_Support w1 + Pryntstealer_Suite_Support w1 on the classic (lineage constants, tolerated per the repo bar), META_WALLET_EXTENSION_HUNT w1 on AppHelper builds"
+    },
+    "extractor": {
+      "4b25fa16": "identified (variant stub-neko-generation): Neko wide + namespace set + PBKDF2 chain; full config decrypted (Telegram token 7626494590:AAHbSoErH6_Co3kgkqGmrYLK0yo7gkUfqtE, chat id -4774836968, clipper wallets BTC/ETH/XMR/XRP/LTC/BCH, XLM unbuilt placeholder) - 8 values, position-consistent with the config.cs schema order",
+      "167088d8 / 7eef7f97": "identified (variant apphelper-generation): AppHelper battery 14/14 anchors; rekeyed salt+password recovered from the FieldRVA static arrays; full config decrypted (Telegram token 8813953757:AAHbLwK_WJwDWt5jEZATB71y6LCG7lcW2hY, chat id -5360484904, Discord webhook discord.com/api/webhooks/1568282257024614400/nDixFRFIsi4Km2okO7_..., clipper wallets BTC/ETH/XLM/LTC/BCH, AnonFiles key AFuoJboasAXaRNSEPMB2XxHztd80488b) - 9 values",
+      "config.cs (source)": "identified (variant source): placeholder set + StringsCrypt constants",
+      "alignment_lesson": "the classic corpus stores its #US literals at odd-aligned heap offsets: aligned #US walkers miss roughly half the config; the extractor therefore scans the UTF-16 prefix needles at every byte alignment and decodes unpadded base64 tolerantly"
+    }
+  },
+  "negative_controls": {
+    "yara": "608 negatives scanned (repo fixtures, sample_tests, all 128 shipped extractor binaries, both pipeline binaries, system files, the full NeedleStealer and ASK Stealer corpora) - 0 fires",
+    "yara_self_match": "0 (all anchors XOR-hex-encoded in the three extractor sources; compiled StormKitty/ThunderKitty/SryxenGo binaries scanned with their suites - no fires)",
+    "extractor": "713 negatives x 3 extractors - 0 identification fires; the three corpus non-targets rejected by all three extractors; compiled MeltStealer/PryntStealer/PhantomStealer extractors rejected (the source-variant printable-body guard added after the MeltStealer ELF initially scored as source)",
+    "off_family_timing": "classic 109 KB 0.02s, apphelper 181 KB 0.13s (FieldRVA brute-force), packed native 7 MB 0.01s (early CLR reject)"
+  },
+  "cross_family_qa": [
+    {
+      "issue": "the LimerBoy PBKDF2 constants (cryptKey URL, salt, CRYPTED:/ENCRYPTED: prefixes) are compiled into the already-covered fork families' extractors (MeltStealer, PryntStealer, PhantomStealer) and live in their samples; a naive salt+URL rule would collide across all four families",
+      "fix": "generation-identity conjunctions instead: NekoGen requires the wide 'Neko' project name, Stub2025 requires both namespaces + the keylog archives and explicitly excludes MeltStealer/PryntStealer branding, AppHelper requires the wide AppHelper identity + 6-of-16 battery; the extractor detects fork branding and reports the family boundary instead of identifying"
+    },
+    {
+      "issue": "pre-check of the 3 positives against all 131 existing suites showed MeltStealer_Suite_Support + Pryntstealer_Suite_Support (w1) firing on the classic build from the shared lineage constants",
+      "resolution": "tolerated per the repo bar (only weight-3 cross-family fires gate); documented here and in the family reference"
+    },
+    {
+      "issue": "the StormKitty extractor's source variant initially identified the compiled MeltStealer extractor (a Linux ELF routing to the non-PE path) as 'source'",
+      "fix": "the source variants of all three new extractors now require a printable text body before scoring; all 713 negatives re-run clean"
+    },
+    {
+      "issue": "RedMeta META_WALLET_EXTENSION_HUNT (confidence=high, 3 pipeline points) fired on both AppHelper-generation builds: the stub is a wallet+Discord hunter and satisfied the 2-of conjunction through the generic dQw4w9WgXcQ/Coinbase pair alone",
+      "fix": "three StormKitty-lineage identity anchors (AppHelper wide, Collector.Banking, Swapper) added as negative guards on the rule (the v0.4.3 Warden-sqlite fix shape); RedLine/Meta builds carry no AppHelper identity so their coverage is unchanged; sample_tests/RedLine.exe.bin was and remains a non-fire; AppHelper scoring is now StormKitty 4 with only tolerated w1 residuals (AgentTesla)"
+    }
+  ],
+  "scope_note": "full 1035-PE collection-corpus matrix not re-run for this multi-family round (same scope note as the ASK/NeedleStealer rounds); the suites were pre-checked against the repo's complete negative set (fixtures, sample_tests, all shipped extractor binaries, both pipeline binaries, system files) plus the two previous rounds' full corpora as off-family material",
+  "nothing_executed": true
+}

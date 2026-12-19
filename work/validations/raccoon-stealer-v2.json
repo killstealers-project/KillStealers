@@ -1,0 +1,106 @@
+{
+  "family": "RaccoonStealerV2",
+  "round": "v0.3.5",
+  "material": [
+    {
+      "path": "corpus MSG_NET .NET crypter",
+      "sha256": "1dc9190028637257765735e9e8956d0a2ef2710055fdfc873240c7f09098b7e9",
+      "role": "RC4 static-array loader; unpacked here"
+    },
+    {
+      "path": "corpus native crypter (2022-01)",
+      "sha256": "0992771f4f12c5c9cd19949849a22bdcdae95615407b9bf62c093e5aada1f0d0",
+      "role": "delivery form (boundary: unnamed-section packer)"
+    },
+    {
+      "path": "corpus native crypter (2022-02)",
+      "sha256": "575b3fe7c5c4d91859912bdcdf326d81d4bce6d49a032adff25ce070e4b2ba7f",
+      "role": "delivery form (boundary: unnamed-section packer)"
+    },
+    {
+      "path": "corpus VB6 crypter (2022-03)",
+      "sha256": "8181e5485c8c252628092084f37bd275eddc66d86d03bb07d149203be5e8a611",
+      "role": "delivery form (boundary: CryptDeriveKey layer)"
+    },
+    {
+      "path": "unpacked inner payload (recovered)",
+      "sha256": "56e5bf81da8dcea83b9b34352d67428e602ee199feaa58162de3e2eef22188c1",
+      "role": "Nov-2023 native Raccoon v2 build, RC4-carved from the .NET crypter"
+    }
+  ],
+  "extractor": "toolsrc/raccoonv2extractor (extractors/RaccoonStealerV2 + .exe)",
+  "positive": {
+    "sample": "1dc9190028637257765735e9e8956d0a2ef2710055fdfc873240c7f09098b7e9",
+    "exit": 0,
+    "identified": true,
+    "variant": "MSG_NET .NET crypter -> unpacked Raccoon Stealer v2",
+    "inner_payload_sha256": "56e5bf81da8dcea83b9b34352d67428e602ee199feaa58162de3e2eef22188c1",
+    "inner_payload_size": 82432,
+    "loader_rc4_key": "2e34fb4027929889f7dbfab29ec53aa7",
+    "strong_markers": 13,
+    "config_id_keys": [
+      "8401e21bbb0060afb24ce21fda90f5cb"
+    ],
+    "named_object_count": 443,
+    "artifacts": [
+      "RaccoonV2_inner_payload.bin"
+    ],
+    "inner_payload_direct_run": {
+      "exit": 0,
+      "identified": true,
+      "strong_markers": 13
+    }
+  },
+  "negative": [
+    {
+      "sample": "native crypter 0992771f (corpus delivery form)",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "native crypter 575b3fe7 (corpus delivery form)",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "VB6 crypter 8181e548 (corpus delivery form)",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Oksi native core",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Mystic morphed build",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "acr_amatera.dll.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Meta.exe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "RedLine.exe.bin",
+      "exit": 0,
+      "identified": false
+    }
+  ],
+  "yara": {
+    "suite": "rules/raccoonstealerv2_suite.yar",
+    "positive_hits": [
+      "RaccoonStealerV2_Suite (.NET crypter + unpacked inner payload)",
+      "RaccoonStealerV2_Suite_Support (unpacked inner payload)"
+    ],
+    "corpus_fp_scan": "extractors/ + tools/ + testdata/ recursively (3046 files): 0 identification fires"
+  },
+  "boundary": "the Nov-2023 generation's initial C2 is not stored as base64+RC4 C-strings (both documented keys fail) and the full feature config is C2-delivered at run time; the two native crypters and the VB6 crypter are packed wrappers without a Raccoon-specific anchor and are not claimed",
+  "generated": "2026-12-17T14:07:55Z"
+}

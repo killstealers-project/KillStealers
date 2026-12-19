@@ -1,0 +1,90 @@
+{
+ "family": "PureLogsStealer",
+ "round": "v0.5.0",
+ "date": "2026-12-19",
+ "method": "static only; nothing executed, interpreted or emulated (operator-supplied AES archive with the standard `infected` password; every analysis pass reads sample bytes directly; the BAT cascade, PS1 AES chain and .NET Random port were re-implemented in Python for verification and then in Go for the shipped extractor, byte-compared against the corpus)",
+ "material": [
+  {
+   "path": "018cff2cce1d5712ad3c342ead073d0b3e26e23ef3f49ebda3c485ea98c8ef8d.exe",
+   "sha256": "018cff2cce1d5712ad3c342ead073d0b3e26e23ef3f49ebda3c485ea98c8ef8d",
+   "size": 369664,
+   "role": "AES-resource .NET stub, x86, forged timestamp 2050-09-23; corrupted #~ tables; 4 encrypted managed resources (payload 97,930 B, 15,897 B, config 280 B, config 256 B); #US split-injection battery + 13 per-build key strings"
+  },
+  {
+   "path": "7eaf58127b080aa8616e4dcfc0a8a8eb9eba6abda6954a4e716d1404160b8a36.exe",
+   "sha256": "7eaf58127b080aa8616e4dcfc0a8a8eb9eba6abda6954a4e716d1404160b8a36",
+   "size": 432128,
+   "role": "AES-resource .NET stub, forged timestamp 2065-04-27; 4 encrypted managed resources (2,072 B, 10,728 B low-entropy table, payload 98,007 B, config 270 B); #US battery + 12 key strings"
+  },
+  {
+   "path": "b31b65e2b2d2f93d9ed3855933ea0efb3305ada9b8784fefa8a548012c8dde67.exe",
+   "sha256": "b31b65e2b2d2f93d9ed3855933ea0efb3305ada9b8784fefa8a548012c8dde67",
+   "size": 818176,
+   "role": "AES-resource .NET stub, forged timestamp 2089-01-17; 4 encrypted managed resources (payload 482,814 B, 2,072 B, 10,186 B low-entropy table, config 316 B); same template as the 818,176-byte payload extracted from the PS1 chain"
+  },
+  {
+   "path": "c1438ed9cbc8546226ad4c6e2a53c47bd57d5777f2e3c68a3976eec29b4fda90.exe",
+   "sha256": "c1438ed9cbc8546226ad4c6e2a53c47bd57d5777f2e3c68a3976eec29b4fda90",
+   "size": 1358848,
+   "role": "decoy binder: working Tagalog Binchotan kiln-log .NET app (BinchotanPugonTalaan/BinchotanSchema, ~273 user strings, unobfuscated symbols); .text entropy cliff at file offset ~0x2a200 - 1.17 MB sustained 7.99+ encrypted payload region; real timestamp 2026-11-24"
+  },
+  {
+   "path": "c8b9ad44ee3f306cc619e140f424af406e7bb09f5c3d7d707fc7f31d0e9308de.exe",
+   "sha256": "c8b9ad44ee3f306cc619e140f424af406e7bb09f5c3d7d707fc7f31d0e9308de",
+   "size": 14361088,
+   "role": "14 MB joiner carrier: hash-renamed WPF app (NodeNetwork library, 3,371 renamed symbols); managed resources hold plaintext MZ PEs - 87,552 B 'Axion.Saw.dll' loader (CreateSBox custom cipher) and 38,816 B 'Topaz OFD - PM' (wsddprm.sys) sidecar - plus 606,573 B and 107,175 B encrypted blobs, a 'See layout_cfg.dat for the default series configuration.' string, DigiCert infrastructure strings and a 12.6 MB high-entropy overlay (7.78)"
+  },
+  {
+   "path": "82648f44dc02704a97f120757abcdf655c72e49ed268fc077239544da48eaa8c.bat",
+   "sha256": "82648f44dc02704a97f120757abcdf655c72e49ed268fc077239544da48eaa8c",
+   "size": 1647989,
+   "role": "BAT crypter carrier, fully reversed: 790 set \"_bgaNNN=<hex2048>\" chunks (808,672 B) + ~20 junk subroutines; stage-2 b64 PS via -wi 1 -nop -e; stage-3 XOR chain (key var _ee203618) with SHA-256 self-gate over the carrier's first 256 bytes (verified) and 3-env-part key schedule; 4-pass cascade (rolling-XOR, RC4-variant with S[i]+S[j]+i index, ROR+subtract, .NET Framework System.Random substitution - MSEED 161803398, Knuth subtractive with seed-array write-back) -> gzip stage-4 (995,673 B) -> ::CodeNotion:: tail-carved stage-5 (993,612 B): AMSI-bypass token set (System.Management.Automation.AmsUtils / amsiInitFailed), KernelDataServices/UserRuntimeBroker scheduled tasks + %LOCALAPPDATA%\\System Core\\ServiceHostManager.bat persistence, 2 Radix93 blobs (81,738 + 885,740 chars over a 52-char alphabet), 8-function vault cascade (Resolve-RoutePinSet/New-DialBox/Undo-DualBox/Undo-StrandBlocks/Undo-RailWeave/Undo-RollingWhitening/Invoke-TristreamDither/Undo-WordArx), entry JyAv.IgVhW.molI(frame, host) with host C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\MSBuild.exe"
+  },
+  {
+   "path": "5911fd63541c30322daa6b9018ad2579f97213f76a3d2af6bfb82c6345dad219.ps1",
+   "sha256": "5911fd63541c30322daa6b9018ad2579f97213f76a3d2af6bfb82c6345dad219",
+   "size": 3798663,
+   "role": "PS1 loader 'PS Secure Loader - Advanced Decryption Engine v2', fully reversed: AES-256-CBC (inline base64 key 32 B / IV 16 B) -> stage-2 2,773,237 B 'Layer Reversal Engine - Variant 24B (Alt-D)' -> ConvertFrom-MaskedBlob (base64 + 13-char XOR key 'WWaDazKR6@@^^') -> MACHINEE.dll in-memory loader (53,760 B, sha256 e63082337607f97a68281399a792c2b6b6a9118b5cf9967dbb568d3e8cbd8271, type MACHINEE.WHORE, method LAUNCHER, PDB leak MACHINEE.pdb) + 818,176 B plaintext MZ payload (sha256 fae3731f125aa1a98eee6aae3c643cf4ccd8873b2a3e176772f3c9bf3b782445, sibling of b31b65e2's stub template) + hollowing host aspnet_compiler.exe"
+  },
+  {
+   "path": "7ba174c45eea1538884d5ae1cfabc903a831e523e5b1c88ad30faf6562d6d994.js",
+   "sha256": "7ba174c45eea1538884d5ae1cfabc903a831e523e5b1c88ad30faf6562d6d994",
+   "size": 3074314,
+   "role": "JScript dropper, template A: fake Russian author block (Ivanov A.S. / TechnoSystems), per-build 'viGkejr' decoy token, emoji banner spam, 3,031,921-char giant JSON line, ActiveXObject via split-joined ProgID, WScript.ScriptName, fromCharCode array decoding to cmd.exe /c expand.exe \"<cab>\" -F:* (Windows cabinet LOLBIN extraction)"
+  },
+  {
+   "path": "c5292cf1957d326c1ce7a03ec7fdd17c94a0d922f5202d05482b3df2e2483da2.js",
+   "sha256": "c5292cf1957d326c1ce7a03ec7fdd17c94a0d922f5202d05482b3df2e2483da2",
+   "size": 1983832,
+   "role": "JScript dropper, template B: 'VY067ZMHF v4.90.9' banner, labeled hex-blob carrier /*QTtbiwab:...*/ (1.89 MB hex, closing :QTtbiwab*/ label), hundreds of Math.random() ^ Date.now() junk functions, 6x new ActiveXObject with XOR-decoded ProgIDs (helper ruq0jRZLfx)"
+  },
+  {
+   "path": "29f8fc3a8ee34ff7050646cf19924f955280d1b8175340ec709684ea909753ca.msi",
+   "sha256": "29f8fc3a8ee34ff7050646cf19924f955280d1b8175340ec709684ea909753ca",
+   "size": 399872,
+   "role": "MSI carrier: OLE compound document with CJK-mangled table-name streams (e.g. 䄧䄷䞁䄦䠥), embedded corrupted MSCF cabinet (387,312 B, 44 declared file slots, malformed for standard CAB parsers but decodable by expand.exe) carrying the AppModule payload"
+  }
+ ],
+ "extractor": {
+  "tool": "toolsrc/purelogsextractor -> extractors/PureLogsStealer{,.exe}",
+  "version": "1.0.0",
+  "positives": "10/10 identified with the expected per-format component sets: 3x AES-resource stub (split-marker battery 17 hits + 12-13 key candidates + 4-5 managed-resource inventories + AES probe), 1x BAT 6-component chain (chunk family, stage-2, stage-3 with verified SHA-256 gate, cascade + gzip stage-4 995,673 B, stage-5 carve 993,612 B with rad-93 blobs + alphabet + MSBuild.exe host + JyAv.IgVhW/molI entry tokens), 1x PS1 3-component chain (AES-256-CBC stage-2 2,773,237 B, MACHINEE loader sha256 + WWaDazKR6@@^^ XOR key + payload 818,176 B fae3731f... + aspnet_compiler.exe host), 1x MSI 3-component inventory (mangled names, MSCF cabinet sha256, AppModule), 2x JS shapes (templates A/B, labeled hex blob, decoded expand.exe command), 1x binder entropy-cliff carve (1.17 MB region sha256), 1x joiner resource inventory",
+  "negatives": "133/133 clean (130 extractor binaries, pipeline binary, sample_tests RedLine/Meta); the 5 new Warden builds clean; the compiled PureLogsStealer extractor itself fires nothing (anchors hex-XOR-0xA7 veiled per the FP-matrix standard; Detail/dispatch strings scrubbed of anchor literals)",
+  "timing": "max 43 ms per corpus sample (14 MB joiner included)"
+ },
+ "yara": {
+  "suite": "rules/purelogsstealer_suite.yar",
+  "positives": "10/10 fire: 8x PureLogsStealer_Kit_ID (stub cluster / PS1 banner / stage-5 marker / MSI shape / BAT hex-chunk family / both JS templates), 1x PureLogsStealer_Binder_Hunt (c1438ed9 entropy cliff), 1x PureLogsStealer_Joiner_Hunt (c8b9ad44 hash-renamer + overlay shape)",
+  "negatives": "0 fires on the 130-binary extractor corpus, the pipeline binary, sample_tests, the 5 new Warden builds and the extended 4,104-file negative corpus (older ASK/Needle/ScarFace/StormKitty rounds' file sets included)",
+  "cross_family": "0/136 other suites fire on the PureLogs corpus except one documented AgentTesla weight-1 support residual on 7eaf5812 (below family-winning threshold on its own); the updated WardenStealer suite fires on no PureLogs sample"
+ },
+ "warden_wave2": {
+  "note": "the same round re-validated the Warden suite against 5 fresh 2026-11/12 builds: 5/5 fire WardenStealer_Kit_ID out of the box (4 via the encoded-pool disjunct with new-identity VERSIONINFO present, 1 morphed .fptable build); the extractor identifies 5/5; v1.2.0 adds the rotated masquerade identities Dusnial/Dusnial-app/Trobru Interactive, Zifimio, Kisniekotex/KisniekotexApp, Ufoleo/ufoleo.exe, Ofloark Interactive to both the YARA $m_ set and the veiled extractor anchors; no other family suite fires on the new Warden builds"
+ },
+ "limitations": [
+  "the stub's managed-resource AES key derivation is not reversed (obfuscated IL with overlapping-instruction anti-disassembly on corrupted metadata; standard single-string derivations tried and unmatched) - resources are carved and hashed, #US key-string candidates extracted for the operator",
+  "the stage-5 vault cascade (Radix93 blobs + 8-function keyed chain) is inventory-only; the chain up to and including the stage-5 module boundary is fully reversed and the module is carved as an artifact",
+  "the JScript tokenized object-graph payload assembly is inventory-only (per-build tokens); both obfuscator templates and the extraction idiom are matched",
+  "the binder/joiner encrypted payloads are carved and hashed, not decrypted"
+ ]
+}

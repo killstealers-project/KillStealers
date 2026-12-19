@@ -1,0 +1,357 @@
+{
+ "family": "WardenStealer",
+ "round": "v0.3.8",
+ "date": "2026-12-18",
+ "method": "static only; nothing executed (upx 4.2.4 used for the delivery-form unpack)",
+ "material": [
+  {
+   "path": "265771fe76b657fefeab24216d1bad0274a5cf135b41a617117388722f0de11d_265771fe76b657fefeab24216d1bad0274a5cf135b41a617117388722f0de11d.exe",
+   "sha256": "265771fe76b657fefeab24216d1bad0274a5cf135b41a617117388722f0de11d",
+   "role": "corpus sample"
+  },
+  {
+   "path": "2e25ddd915bedc314fd40d4c98cbeef41d7d73a557c8d57cccd77f449fd213b5_2e25ddd915bedc314fd40d4c98cbeef41d7d73a557c8d57cccd77f449fd213b5.exe",
+   "sha256": "2e25ddd915bedc314fd40d4c98cbeef41d7d73a557c8d57cccd77f449fd213b5",
+   "role": "corpus sample"
+  },
+  {
+   "path": "4cb8f7a1d096063a0ba9baeaa714f5195bee709be817fd4ee798425634beae30_4cb8f7a1d096063a0ba9baeaa714f5195bee709be817fd4ee798425634beae30.exe",
+   "sha256": "4cb8f7a1d096063a0ba9baeaa714f5195bee709be817fd4ee798425634beae30",
+   "role": "corpus sample"
+  },
+  {
+   "path": "732d141b30834f26396b5e4aad670e9ffc18df59f6a3add31acee05d6e3b127b_732d141b30834f26396b5e4aad670e9ffc18df59f6a3add31acee05d6e3b127b.exe",
+   "sha256": "732d141b30834f26396b5e4aad670e9ffc18df59f6a3add31acee05d6e3b127b",
+   "role": "corpus sample"
+  },
+  {
+   "path": "96134b2d40d9c49af393f48852a9be0850818c6c19d589facfe5be119a0f9785_96134b2d40d9c49af393f48852a9be0850818c6c19d589facfe5be119a0f9785.exe",
+   "sha256": "96134b2d40d9c49af393f48852a9be0850818c6c19d589facfe5be119a0f9785",
+   "role": "corpus sample"
+  },
+  {
+   "path": "a1b811f026282398af8f6ab838f22bd447234ca6c1820ff9ca7ff2f3d5b1126b_a1b811f026282398af8f6ab838f22bd447234ca6c1820ff9ca7ff2f3d5b1126b.exe",
+   "sha256": "a1b811f026282398af8f6ab838f22bd447234ca6c1820ff9ca7ff2f3d5b1126b",
+   "role": "corpus sample"
+  },
+  {
+   "path": "b52962808d8abc251883264fe1bd834e7f9b5d461c417b7f4a24b8dd5d8667c7_b52962808d8abc251883264fe1bd834e7f9b5d461c417b7f4a24b8dd5d8667c7.exe",
+   "sha256": "b52962808d8abc251883264fe1bd834e7f9b5d461c417b7f4a24b8dd5d8667c7",
+   "role": "corpus sample"
+  },
+  {
+   "path": "da45148667aecc675d2678067943caeb2d97db76f8cab4f44f6227462f99b2f8_da45148667aecc675d2678067943caeb2d97db76f8cab4f44f6227462f99b2f8.exe",
+   "sha256": "da45148667aecc675d2678067943caeb2d97db76f8cab4f44f6227462f99b2f8",
+   "role": "corpus sample"
+  },
+  {
+   "path": "e15df2d7025678d126bb7fc30d2a7fa9f8938ee7325447039b935e26636a3163_e15df2d7025678d126bb7fc30d2a7fa9f8938ee7325447039b935e26636a3163.exe",
+   "sha256": "e15df2d7025678d126bb7fc30d2a7fa9f8938ee7325447039b935e26636a3163",
+   "role": "corpus sample"
+  },
+  {
+   "path": "e7db56c3c51785e7a69f68bedb9be4715c4d0cb9346187bfc80700d71057e8c9_e7db56c3c51785e7a69f68bedb9be4715c4d0cb9346187bfc80700d71057e8c9.exe",
+   "sha256": "e7db56c3c51785e7a69f68bedb9be4715c4d0cb9346187bfc80700d71057e8c9",
+   "role": "corpus sample"
+  },
+  {
+   "path": "2e25ddd9_unpacked.bin",
+   "sha256": "2bbcda8215eeea8310f699d50fded3c015269c809efe6657d10612c899417df8",
+   "role": "corpus sample"
+  }
+ ],
+ "extractor": "extractors/WardenStealer (+ .exe), toolsrc/wardenextractor",
+ "reference": "docs/families/WardenStealer.md",
+ "positives": [
+  {
+   "sample": "265771fe76b657fefeab24216d1bad0274a5cf135b41a617117388722f0de11d",
+   "tag": "265771fe76b6",
+   "identified": true,
+   "components": [
+    "morphed standalone build"
+   ],
+   "ioc_count": 0,
+   "exit0": true
+  },
+  {
+   "sample": "2e25ddd915bedc314fd40d4c98cbeef41d7d73a557c8d57cccd77f449fd213b5",
+   "tag": "2e25ddd915be",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "UPX delivery form"
+   ],
+   "ioc_count": 3,
+   "exit0": true
+  },
+  {
+   "sample": "4cb8f7a1d096063a0ba9baeaa714f5195bee709be817fd4ee798425634beae30",
+   "tag": "4cb8f7a1d096",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "self-signed signer certificate",
+    "stealer core (weakly-obfuscated build)",
+    "XOR-keyed target strings",
+    "plaintext target battery",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 42,
+   "exit0": true
+  },
+  {
+   "sample": "732d141b30834f26396b5e4aad670e9ffc18df59f6a3add31acee05d6e3b127b",
+   "tag": "732d141b3083",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "encoded string pool",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 4,
+   "exit0": true
+  },
+  {
+   "sample": "96134b2d40d9c49af393f48852a9be0850818c6c19d589facfe5be119a0f9785",
+   "tag": "96134b2d40d9",
+   "identified": true,
+   "components": [
+    "encoded string pool",
+    "encoded payload container",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 4,
+   "exit0": true
+  },
+  {
+   "sample": "a1b811f026282398af8f6ab838f22bd447234ca6c1820ff9ca7ff2f3d5b1126b",
+   "tag": "a1b811f02628",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "encoded string pool",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 5,
+   "exit0": true
+  },
+  {
+   "sample": "b52962808d8abc251883264fe1bd834e7f9b5d461c417b7f4a24b8dd5d8667c7",
+   "tag": "b52962808d8a",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "encoded string pool",
+    "encoded payload container",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 6,
+   "exit0": true
+  },
+  {
+   "sample": "da45148667aecc675d2678067943caeb2d97db76f8cab4f44f6227462f99b2f8",
+   "tag": "da45148667ae",
+   "identified": true,
+   "components": [
+    "morphed standalone build"
+   ],
+   "ioc_count": 0,
+   "exit0": true
+  },
+  {
+   "sample": "e15df2d7025678d126bb7fc30d2a7fa9f8938ee7325447039b935e26636a3163",
+   "tag": "e15df2d70256",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "encoded string pool"
+   ],
+   "ioc_count": 3,
+   "exit0": true
+  },
+  {
+   "sample": "e7db56c3c51785e7a69f68bedb9be4715c4d0cb9346187bfc80700d71057e8c9",
+   "tag": "e7db56c3c517",
+   "identified": true,
+   "components": [
+    "encoded string pool",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 2,
+   "exit0": true
+  },
+  {
+   "sample": "2bbcda8215eeea8310f699d50fded3c015269c809efe6657d10612c899417df8",
+   "tag": "2bbcda8215ee",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "encoded string pool",
+    "cryptocurrency clipper"
+   ],
+   "ioc_count": 5,
+   "exit0": true
+  }
+ ],
+ "negatives": [
+  {
+   "sample": "MysticStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "OksiStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "RemusStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "RustyStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "StealC (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "compiled WardenStealer extractor (self control)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "pipeline binary",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture acr_amatera.dll.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture acr_crypter2025.exe.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture aura_stealer.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture clean_go.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture clean_msvc_hello.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture meta_stub.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture not_a_pe.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture redline_confuserex2.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_molax.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_stageA_pyinstaller.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_stageB_join.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_upx_loader.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture tie_c2_ioc.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture truncated_pe.bin",
+   "identified": false,
+   "exit0": true
+  }
+ ],
+ "summary": {
+  "extractor_positives": "11/11",
+  "extractor_negatives": "21/21 clean",
+  "yara": "Kit_ID fires 10/10 as shipped + the UPX form post-unpack (11/11); Support adds context on the weakly-obfuscated round; 0 fires on negatives (mysticstealer, oksistealer, remusstealer, rustystealer, stealc extractors), on the compiled extractors themselves, on the pipeline binary and on all 16 fixtures",
+  "scope_note": "full 17k-corpus FP matrix not re-run for this single addition (same scope note as the Meduza/RustyStealer rounds)"
+ },
+ "limitations": [
+  "per-build custom base64-like alphabet + per-blob shift + entropy-coded stream are materialized by morphed code; pools/payload blobs inventoried+hashed, not decoded",
+  "hardcoded C2 domains live inside the encoded pool; not recovered statically by this extractor version",
+  "UPX delivery form fires post-stage-4"
+ ],
+ "wave2": {
+  "round": "v0.5.0",
+  "date": "2026-12-19",
+  "method": "static only; nothing executed (operator-supplied AES zip, standard `infected` password; same tooling as the v0.3.8 round, binaries rebuilt for v1.2.0 anchors)",
+  "material": [
+   {
+    "sha256": "0b5cbd82bb86badc9c1bcedcba1396118d8194aaed7bf86b36f929b914adf69e",
+    "size": 863744,
+    "role": "standalone pool-carrier; masquerade \"Dusnial Application\" / Dusnial-app.exe v3.8.7.1439, CompanyName \"Trobru Interactive\"; ts 2026-11-24; pool 144 entries / 419,142 chars; bc1 clipper prefix"
+   },
+   {
+    "sha256": "611ec179302da302ca33da1492be042fb895f4496d324946d49294806b85432e",
+    "size": 664064,
+    "role": "fully-morphed standalone: .fptable + _RDATA + .tls, no .rsrc, no version info; ts 2026-12-18"
+   },
+   {
+    "sha256": "7476a54ef9530d38ef38f3d2e9cc3920f24644410c3e58cb56f0cbdf355424d9",
+    "size": 835584,
+    "role": "standalone pool-carrier; masquerade \"Zifimio Console\" / Zifimio.exe v6.11.0.89; ts 2026-12-12; pool 156 entries / 426,012 chars; bc1 clipper"
+   },
+   {
+    "sha256": "86bd1fe1f8fa36bd0369429c6c529b4a2d5b06276ee5e9bd14e726da8db2ef54",
+    "size": 794624,
+    "role": "standalone pool-carrier; masquerade \"Kisniekotex Updater\" / KisniekotexApp.exe v2.1.6.27844, \"Kisniekotex Inc.\" full trademark block; ts 2026-12-06; pool 158 entries / 434,389 chars; bc1 clipper"
+   },
+   {
+    "sha256": "f47cf0e52be71036804a707acf252e70d3dcdb6670e1600a27679d197fd91a54",
+    "size": 842752,
+    "role": "standalone pool-carrier; masquerade \"Ufoleo\" / ufoleo.exe v2.0.1.18142, \"Ofloark Interactive\", \"Ufoleo for Windows\"; ts 2026-11-29; pool 154 entries / 420,146 chars; bc1 clipper"
+   }
+  ],
+  "extractor": {
+   "version": "1.2.0",
+   "changes": "masquerade-identity anchor set extended with the rotated wave identities (Dusnial, Dusnial-app, Trobru Interactive, Zifimio, Kisniekotex, KisniekotexApp, Ufoleo, ufoleo.exe, Ofloark Interactive), hex-XOR-0xA7 veiled per the FP-matrix standard",
+   "positives": "5/5 identified: 4/5 report the masquerade identity + encoded pool (144-158 entries, 419,142-434,389 encoded chars, up to 90 distinct symbols) + clipper prefix; 611ec179 reports the morphed standalone .fptable shape",
+   "negatives": "the v1.1.0 negative set unchanged (mystic/oksi/remus/rusty/stealc extractors, pipeline binary, self, fixtures); the compiled v1.2.0 extractor fires nothing on the updated suite"
+  },
+  "yara": {
+   "suite_changes": "the $m_ set gained the nine new identity strings (UTF-16); every other disjunct unchanged",
+   "positives": "5/5 fire WardenStealer_Kit_ID - all five also fired BEFORE the anchor update (4 via the encoded-pool disjunct, 1 via the .fptable disjunct), confirming the structural disjuncts generalize across the identity rotation",
+   "negatives": "0 fires on the PureLogs 10-sample corpus (same round), on the 130-binary extractor corpus, the pipeline binary and sample_tests; 0/135 other suites fire on the five builds"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+  "family": "SryxenGo",
+  "round": "v0.4.5",
+  "date": "2026-12-19",
+  "method": "static only; nothing executed, interpreted or emulated (public source github.com/BenjiTrapp/Sryxen analyzed as text; PE-form rules validated against inert synthetic PEs built with the repo's own fixturegen PE-builder skeleton - marker strings only, no code)",
+  "material": [
+    {
+      "path": "root module (SryxenStealerC2 panel)",
+      "sha256": "source tree",
+      "role": "the panel: /logAgent collector (X-API-Key, OS/Name/MAC_Address fields, 1h rate limit, 25MB cap), /generate-payload builder, api_key.json with SRYXEN_+base64url(scrypt) keys, gorilla/mux routes, public/ operator UI"
+    },
+    {
+      "path": "src/ (module sryxen)",
+      "sha256": "source tree",
+      "role": "the Go harvester: gecko/chromium harvest, banking (local wallets + browser-extension set), games (minecraftstealer, epicgames_stealer, ubisoftstealer, electronic_arts, growtopiastealer), socials/discord.go (dQw4w9WgXcQ: token regex, DPAPI+AES-GCM), vpn (protonvpn/surfshark/openvpnStealer), target/cfg_ws_chromium.go (the DevTools cookie-lift: --remote-debugging-port=9222 --remote-allow-origins=* --headless + http://localhost:9222/json), pc_specifications.json, the hardcoded mutex Global\\3575659c-bb47-448e-a514-22865732bbc, Run-key 'Microsoft Display Driver Manager' + schtasks 'Microsoft Defender Threat Intelligence Handler' persistence"
+    },
+    {
+      "path": "client-stealer/ (dropper template + pump.go)",
+      "sha256": "source tree",
+      "role": "the dropper template: %YOUR_BOT_TOKEN%/%YOUR_CHAT_ID%/%SERVER_URL_HERE%+/logAgent/%SRYXEN_API_KEY_GENERATED% stamp-in constants, CheckForSysmon, the EvilBytecode sryxen_loader.ps1 iex download, Compress-Archive staging, panel upload with Telegram fallback; the zero-pad pumper (sryxen-built.exe -> srxen-pumped.exe)"
+    },
+    {
+      "path": "inert synthetic PEs (sryxengo_harvester_synth.bin, sryxengo_dropper_synth.bin)",
+      "sha256": "recorded at validation time",
+      "role": "the PE-form validation artifacts: the verified source literals embedded in the repo's fixturegen PE skeleton; no code, nothing executes"
+    }
+  ],
+  "positive_results": {
+    "yara": {
+      "synthetic harvester": ["SryxenGo_Harvester_ID (w3)"],
+      "synthetic dropper": ["SryxenGo_Dropper_ID (w2)"],
+      "sources": ["SryxenGo_Source (w1): src/main.go, cryptowallets.go, discord.go", "SryxenGo_Panel_Source (w1): template.go, router.go, api-key.go"]
+    },
+    "extractor": {
+      "synthetic harvester": "identified (variant harvester): mutex GUID + Run-key + scheduled-task persistence surfaced as IOCs, the DevTools battery reported",
+      "synthetic dropper": "identified (variant dropper): /logAgent + the loader delivery URL + the Sysmon/Compress-Archive battery",
+      "src/main.go": "identified (variant harvester-source)",
+      "template.go": "identified (variant dropper-template-source): the four %...% placeholders listed",
+      "router.go / api-key.go": "identified (variant panel-source): /generate-payload + api_key.json + SRYXEN_ key prefix"
+    }
+  },
+  "negative_controls": {
+    "yara": "608 negatives scanned (repo fixtures, sample_tests, all shipped extractor binaries, both pipeline binaries, system files, the full NeedleStealer and ASK Stealer corpora) - 0 fires",
+    "yara_self_match": "0 (anchors XOR-hex-encoded in the extractor source)",
+    "extractor": "713 negatives - 0 identification fires",
+    "cpp_rewrite_disjointness": "the existing Sryxen (Rewrite) suite (EndSED export + 36-byte SED xor_key) and this suite (sryxen/ module-path symbols, DevTools battery, persistence identities) share zero anchors; the repo's compiled Sryxen extractor scanned clean against the new suite and the new extractors scanned clean against the C++ suite"
+  },
+  "cross_family_qa": [
+    {
+      "issue": "generic wallet-extension anchors (e.g. the Binance Chain Wallet ID) are shared across families",
+      "fix": "family-decisive identification requires the module-path function names (sryxen/games|banking|vpn, GetGeckoPasswords); the shared wallet anchors ride only in the source-support rule behind the 3-of conjunction and the printable-body guard"
+    }
+  ],
+  "scope_note": "source-only kit (no wild samples; the newer C++ rewrite is a separate already-covered family): the repo's established synthetic-coverage scope; the first live sample will confirm the PE conjunctions end to end",
+  "nothing_executed": true
+}

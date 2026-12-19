@@ -1,0 +1,134 @@
+{
+  "family": "FormBookXLoader",
+  "round": "v0.3.4",
+  "material": [
+    {
+      "path": "jstrosch/malware-samples formbook 2020-03 (password: infected)",
+      "sha256": "b721bab0bd5320bc77d0ffc8a747f342cfe8ab1654a69816b3efd0fe021ffe99",
+      "role": "Delphi installer delivery form"
+    },
+    {
+      "path": "jstrosch/malware-samples formbook 2023-01 video_resources.zip (password: infected)",
+      "sha256": "1e76071fd87642e4070b75b2f542d65d304dcbb8482e795610bd53b34c54bcb8",
+      "role": "ConfuserEx .NET dropper (chain stage, generic layer)"
+    },
+    {
+      "sha256": "f328956f7b216d4a61c8f0a71ff930f498bc5aedbeb3d4542d779e42df810d1f",
+      "role": "cleaned .NET stage (chain stage)"
+    },
+    {
+      "sha256": "d0b843d438fa30a32980d2a153c93a99461476e07562a215fd8e44426f5f2f58",
+      "role": "dropped native core envelope"
+    },
+    {
+      "path": "darama22/Cybersight-Security Malware-Samples (password: infected)",
+      "sha256": "535d92c4a194c64723fdf9b7279f033085c0861d93b9f43747320759fd172afc",
+      "role": "VB6 loader form (corpus-documented, not an identification gate)"
+    }
+  ],
+  "extractor": "toolsrc/formbookxloaderextractor (extractors/FormBookXLoader + .exe)",
+  "positive": {
+    "envelope_sample": "d0b843d438fa30a32980d2a153c93a99461476e07562a215fd8e44426f5f2f58",
+    "envelope": {
+      "exit": 0,
+      "identified": true,
+      "score": "6/6",
+      "section_entropy": "8.00",
+      "uniform_encryption": true,
+      "import_directory_absent": true,
+      "overlay_all_zero": true,
+      "config_patterns_present": false
+    },
+    "installer_sample": "b721bab0bd5320bc77d0ffc8a747f342cfe8ab1654a69816b3efd0fe021ffe99",
+    "installer": {
+      "exit": 0,
+      "identified": true,
+      "chunk_count": 35,
+      "chunk_size": 5660,
+      "chunk_ids": "264..298",
+      "chunk_total": 198100,
+      "artifacts": [
+        "FormBookXLoader_payload_container.bin"
+      ]
+    }
+  },
+  "negative": [
+    {
+      "sample": "acr_amatera.dll.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "acr_crypter2025.exe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "aura_stealer.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "clean_go.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "clean_msvc_hello.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "meta_stub.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "not_a_pe.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "redline_confuserex2.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "formbook.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "formbook.cleaned.bin",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "108156ae3609706003c6cefd6335c554_JaffaCakes118",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "Win32.AgentTesla.exe",
+      "exit": 0,
+      "identified": false
+    },
+    {
+      "sample": "library_FluentValidation.4.sg",
+      "exit": 0,
+      "identified": false
+    }
+  ],
+  "yara": {
+    "suite": "rules/formbookxloader_suite.yar",
+    "positive_hits_envelope": [
+      "FormBookXLoader_Suite"
+    ],
+    "positive_hits_installer": [
+      "FormBookXLoader_Suite"
+    ],
+    "corpus_fp_scan": "extractors/ + tools/ + testdata/ recursively: 0 identification fires"
+  },
+  "boundary": "the envelope self-decrypts at runtime and the installer decrypts its chunk train at runtime; the public unpacked-core VM+RC4 chain (JPCERTCC MalConfScan / tildedennis) is the documented follow-on for a dumped core",
+  "generated": "2026-12-16T20:20:26Z"
+}

@@ -1,0 +1,365 @@
+{
+ "family": "MopsStealer",
+ "round": "v0.3.9",
+ "date": "2026-12-18",
+ "method": "static only; nothing executed (capstone/pefile/yara-python used in-session for reverse engineering and rule validation)",
+ "material": [
+  {
+   "path": "40896ad712940c980d7dcdf4304607c175bad4da5a55d8f5ab6af9133c2f69df.exe",
+   "sha256": "40896ad712940c980d7dcdf4304607c175bad4da5a55d8f5ab6af9133c2f69df",
+   "role": "corpus sample"
+  },
+  {
+   "path": "5ab89c7cb05b9e8f2a5ec4b95bf982580de10012f11d17f385b8aac797a0428f.exe",
+   "sha256": "5ab89c7cb05b9e8f2a5ec4b95bf982580de10012f11d17f385b8aac797a0428f",
+   "role": "corpus sample"
+  },
+  {
+   "path": "7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31.exe",
+   "sha256": "7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31",
+   "role": "corpus sample"
+  },
+  {
+   "path": "b5033b47201b57f32c7bbbc5b4c03694e9bdd991288b9c8bf013157eee1844c5.exe",
+   "sha256": "b5033b47201b57f32c7bbbc5b4c03694e9bdd991288b9c8bf013157eee1844c5",
+   "role": "corpus sample"
+  },
+  {
+   "path": "bc9bf28fc87a72cf6e154c90ed4b8276df90d5944c086f45ee3ae45906b91cb0.exe",
+   "sha256": "bc9bf28fc87a72cf6e154c90ed4b8276df90d5944c086f45ee3ae45906b91cb0",
+   "role": "corpus sample"
+  },
+  {
+   "path": "bf3b28bbf5c82a9ed83336acbe3ac76127a9838734ae96b97a7eb414dd55419e.ps1",
+   "sha256": "bf3b28bbf5c82a9ed83336acbe3ac76127a9838734ae96b97a7eb414dd55419e",
+   "role": "corpus sample"
+  },
+  {
+   "path": "cc7021e39dee0422c724a404a3b9256697f23aa622428df23e4846faa01e0022.exe",
+   "sha256": "cc7021e39dee0422c724a404a3b9256697f23aa622428df23e4846faa01e0022",
+   "role": "corpus sample"
+  },
+  {
+   "path": "ef419815ce94f33a42350c2f4df29272832f269aec23f5c05b12e18591a15a5f.exe",
+   "sha256": "ef419815ce94f33a42350c2f4df29272832f269aec23f5c05b12e18591a15a5f",
+   "role": "corpus sample"
+  },
+  {
+   "path": "fa294a9c80d8e5b9815fccef7519bfa579afbb1de286fdd3a0ef045825d9e3ed.exe",
+   "sha256": "fa294a9c80d8e5b9815fccef7519bfa579afbb1de286fdd3a0ef045825d9e3ed",
+   "role": "corpus sample"
+  }
+ ],
+ "extractor": "extractors/MopsStealer (+ .exe), toolsrc/mopsstealerextractor",
+ "reference": "docs/families/MopsStealer.md",
+ "positives": [
+  {
+   "sample": "40896ad712940c980d7dcdf4304607c175bad4da5a55d8f5ab6af9133c2f69df",
+   "tag": "40896ad71294",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "junk-spray string pool",
+    "packed stage-2 recovered"
+   ],
+   "ioc_count": 6,
+   "exit0": true
+  },
+  {
+   "sample": "5ab89c7cb05b9e8f2a5ec4b95bf982580de10012f11d17f385b8aac797a0428f",
+   "tag": "5ab89c7cb05b",
+   "identified": true,
+   "components": [
+    "rootkit hook DLL (Detours)",
+    "hand-crafted loader lineage",
+    "opaque trailing section"
+   ],
+   "ioc_count": 7,
+   "exit0": true
+  },
+  {
+   "sample": "7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31",
+   "tag": "7061b5bc6792",
+   "identified": true,
+   "components": [
+    "miner module manager",
+    "rootkit hook DLL (Detours)",
+    "hand-crafted loader lineage",
+    "embedded PE resource"
+   ],
+   "ioc_count": 21,
+   "exit0": true
+  },
+  {
+   "sample": "b5033b47201b57f32c7bbbc5b4c03694e9bdd991288b9c8bf013157eee1844c5",
+   "tag": "b5033b47201b",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "junk-spray string pool",
+    "packed stage-2 recovered"
+   ],
+   "ioc_count": 6,
+   "exit0": true
+  },
+  {
+   "sample": "bc9bf28fc87a72cf6e154c90ed4b8276df90d5944c086f45ee3ae45906b91cb0",
+   "tag": "bc9bf28fc87a",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "decoy MZ-record spray",
+    "wide-string golden-ratio layer decoded",
+    "hand-crafted loader lineage",
+    "shift-hex encoded pool (overlay)"
+   ],
+   "ioc_count": 11,
+   "exit0": true
+  },
+  {
+   "sample": "bf3b28bbf5c82a9ed83336acbe3ac76127a9838734ae96b97a7eb414dd55419e",
+   "tag": "bf3b28bbf5c8",
+   "identified": true,
+   "components": [
+    "PS1 dropper decoded"
+   ],
+   "ioc_count": 9,
+   "exit0": true
+  },
+  {
+   "sample": "cc7021e39dee0422c724a404a3b9256697f23aa622428df23e4846faa01e0022",
+   "tag": "cc7021e39dee",
+   "identified": true,
+   "components": [
+    "junk-spray string pool",
+    "packed stage-2 recovered"
+   ],
+   "ioc_count": 4,
+   "exit0": true
+  },
+  {
+   "sample": "ef419815ce94f33a42350c2f4df29272832f269aec23f5c05b12e18591a15a5f",
+   "tag": "ef419815ce94",
+   "identified": true,
+   "components": [
+    "masquerade identity",
+    "decoy MZ-record spray",
+    "murmur3 keystream string layer",
+    "hand-crafted loader lineage",
+    "shift-hex encoded pool (overlay)"
+   ],
+   "ioc_count": 4,
+   "exit0": true
+  },
+  {
+   "sample": "fa294a9c80d8e5b9815fccef7519bfa579afbb1de286fdd3a0ef045825d9e3ed",
+   "tag": "fa294a9c80d8",
+   "identified": true,
+   "components": [
+    "UAC-bypass loader",
+    "masquerade identity"
+   ],
+   "ioc_count": 4,
+   "exit0": true
+  }
+ ],
+ "negatives": [
+  {
+   "sample": "Warden corpus sample 265771fe76b6",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample 2e25ddd915be",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample 4cb8f7a1d096",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample 732d141b3083",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample 96134b2d40d9",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample a1b811f02628",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample b52962808d8a",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample da45148667ae",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample e15df2d70256",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden corpus sample e7db56c3c517",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "Warden unpacked UPX form 2e25ddd9",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "MysticStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "OksiStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "RemusStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "RustyStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "StealC (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "WardenStealer (other-family extractor)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "compiled MopsStealer extractor (self control, linux)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "compiled MopsStealer extractor (self control, windows)",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "pipeline binary killstealers-linux-amd64",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "pipeline binary killstealers.exe",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture MANIFEST.csv",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture README.md",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture acr_amatera.dll.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture acr_crypter2025.exe.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture aura_stealer.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture clean_go.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture clean_msvc_hello.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture meta_stub.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture not_a_pe.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture redline_confuserex2.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_molax.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_stageA_pyinstaller.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_stageB_join.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture salat_upx_loader.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture tie_c2_ioc.bin",
+   "identified": false,
+   "exit0": true
+  },
+  {
+   "sample": "fixture truncated_pe.bin",
+   "identified": false,
+   "exit0": true
+  }
+ ],
+ "summary": {
+  "extractor_positives": "9/9",
+  "extractor_negatives": "38/38 clean",
+  "yara": "Kit_ID fires 9/9 as shipped (8 PEs + the PS1 via Dropper_ID); Support adds context on 5 builds; 0 fires on the negative set (10 Warden corpus builds + unpacked Warden form, mystic/oksi/remus/rusty/stealc/warden extractors, both compiled MopsStealer extractors, both pipeline binaries, 16 fixtures); cross-fire guards added to wardenstealer_suite.yar this round (overlay guard on $pool, Rust-CFI shape guard on .fptable) keep the Warden suite off the Mops corpus (0/9) and the Warden regression green (12/12)",
+  "scope_note": "full 17k-corpus FP matrix not re-run for this single addition (same scope note as the Meduza/RustyStealer/Warden rounds)"
+ },
+ "limitations": [
+  "packed-build spray data streams and overlay-pool second layer use per-build ciphers (FNV-1a-64-seeded xorshift + tweaked AES-256-CTR per public reporting); stage-2 loaders are decrypted in place, spray streams are de-interleaved, carved and hashed, not decrypted",
+  "murmur3-keystream string layer (sibling SessionHost build) detected by code constants, not decoded (per-build seed)",
+  "dropper detection keys this generation's literal XOR key + decoder tail; future dropper generations need their keys recovered (the extractor decodes any repeating-key hex veil generically)",
+  "C2 wire details (ports 406/408/1488, WebSocket sample key) from public live-C2 reporting; the corpus binaries carry the C2 IP and module paths statically"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "family": "ScarFace",
+ "round": "v0.4.6",
+ "date": "2026-12-19",
+ "method": "static only; nothing executed, interpreted or emulated (five MalwareBazaar AES archives with the standard `infected` password, extracted with 7z under the sandbox; every analysis pass reads sample bytes directly)",
+ "material": [
+  {
+   "path": "f37250d8e371c7e5ed61d095203e38cc539121137517632fec3ff6158032a97b.exe",
+   "sha256": "f37250d8e371c7e5ed61d095203e38cc539121137517632fec3ff6158032a97b",
+   "md5": "ca740254b984a978fe62a36658788d47",
+   "sha1": "9122ae258b4d74930cafeacb9d75fa5689a2515e",
+   "size": 4339248,
+   "role": "the garble Go payload DLL (go1.21.5, MinGW GCC 15.2.0/MSYS2 Rev8, build ID stripped) in the full SQLite.Interop.dll side-loading masquerade (System.Data.SQLite 1.0.114.0, SQLite 3.35.4); exports EtwValidatePropertiesAsync (.text) + TVpiwnCwOXJhXRaWU (virtual-only .data tail, runtime-filled pointer); 10 dynamic-resolution capability APIs; Go crypto/tls+x509+net/http transport markers; Authenticode-signed with a genuine Sectigo DV cert CN=cloud38828d.stackpathdns.com (serial 4BB527DFC7F3B0492B29DA18FE699A6F) with *.stackpathdns.com SAN, signing time 2026-04-19 13:51:27Z, spcComment <<<Obsolete>>>; C2 infra recovered statically from the certificate identity"
+  },
+  {
+   "path": "36bc9c03a537a306fa644f607600c2827a77449ba152564f8d33bfbc034d2948.exe",
+   "sha256": "36bc9c03a537a306fa644f607600c2827a77449ba152564f8d33bfbc034d2948",
+   "md5": "3b8b585191b9bf71ecc2a66c91c0c61f",
+   "sha1": "5ef3fcbe46ac19cf562906fd79b247882ab30887",
+   "size": 13865200,
+   "role": "stage-1 crypter build, ValleyPoint identity (TCP Port Window Snap v10.0.1208.80 / ValleyPoint Peak Software Group); self-signed 10-minute leaf serial 63EE0D95BCE2AB874D0DE8B7DDDBFDB1, DigiCert TSA countersign 2026-07-10 13:02:33Z; PE timestamp 2018-03-25 stale-by-design; tramp 55 / tail 83; PNG icon .rsrc; carries a random WSR$ 4-byte collision inside the 13.5 MB mutated payload section (the Whitesnake QA-guard trigger sample)"
+  },
+  {
+   "path": "46af02bed6fe06ce0ca7640eb4ae67837cc96c53c60f5e6c67159a33023fb48e.exe",
+   "sha256": "46af02bed6fe06ce0ca7640eb4ae67837cc96c53c60f5e6c67159a33023fb48e",
+   "md5": "5848db1a4b0d5c8b6adc8bcbaaf943c0",
+   "sha1": "45a752ff2575ebc7f6b59f6a6be202d46955847d",
+   "size": 11809104,
+   "role": "stage-1 crypter build, MapleWood identity (Temp File Mode Toggle v5.3.2353.125 / MapleWood Field Software Inc., SpecialBuild=RTM); self-signed leaf serial 3CB94A7E67E0AFB34C99D091BB072BB6, Sectigo TSA countersign 2026-06-28 23:47:53Z; PE timestamp 2021-03-17 stale-by-design; tramp 47 / tail 61"
+  },
+  {
+   "path": "b48def41c659eb047f0ed0b4ce29831a28704028be9b4d923d1d4d3d116c9154.exe",
+   "sha256": "b48def41c659eb047f0ed0b4ce29831a28704028be9b4d923d1d4d3d116c9154",
+   "md5": "65164353d6853236a43e9e3a9b81dae1",
+   "sha1": "c30dc53395ee44c088cb52f72c719ba408bbfb5a",
+   "size": 15253504,
+   "role": "stage-1 crypter dropper variant B, Lwjl identity (Imsjkrnud Wocbgxqebkq Dohhfdfaxctw Mouaorhp Framework v10.36.1830.1633 / Lwjl / iurylwlt / ozwiwbmct.exe); unsigned; PE timestamp 2103-12-29 future-tampered; full dropper import battery (WININET/CRYPT32/bcrypt/Cabinet of 11 DLLs); kit-internal _RDATA + .fptable sections retained; 549,888-byte entropy-7.99 .rsrc payload container; TLS callbacks; tramp 62 / tail 84 (tail counted at the 6+1 byte YARA shape = 81)"
+  },
+  {
+   "path": "d33fe738471c6f21f7f9c2c56893c5e286f110bb0eb242ec1b3f9145fccdaf79.exe",
+   "sha256": "d33fe738471c6f21f7f9c2c56893c5e286f110bb0eb242ec1b3f9145fccdaf79",
+   "md5": "04cb543da02c2227c4ec3a17d72d41fb",
+   "sha1": "7707d9dcb3332125863f4432f75d3026d5439899",
+   "size": 12696176,
+   "role": "stage-1 crypter build, GoldGrove identity (Temp File Mode Toggle v2.12.10.0 / GoldGrove Cloud Works, LLC - the same product identity as the MapleWood build under a second company, a crypter-service identity-generator trait); self-signed leaf serial 1B593864D8800E8248D4E9890AAE5F3C, Sectigo TSA countersign 2026-07-23 15:28:21Z; PE timestamp 2021-04-15 stale-by-design; tramp 57 / tail 81"
+  }
+ ],
+ "positive_results": {
+  "extractor": "5/5 identified with correct variants: go-payload-dll (payload: full masquerade map, export anomaly decoded, cert chain with both serials + RFC3161 signing time, C2 infra IOCs cloud38828d.stackpathdns.com + SAN *.stackpathdns.com, capability battery 10/10, garble pseudo build paths) and stage1-crypter/{valleypoint-tcpportwindowsnap, maplewood-tempfilemodetoggle, goldgrove-tempfilemodetoggle, lwjl-imsjkrnud-framework+dropper} (each: identity map, crypter metrics at the corpus bands, cert/unsigned status, timestamp classification, .rsrc classification; variant B additionally: dropper battery, _RDATA/.fptable kit sections)",
+  "yara": "11/11 expected fires: payload ScarFace_Payload_ID + ScarFace_Payload_Signing + ScarFace_Payload_Support (score 6); each of the 4 stage-1 ScarFace_Stage1_ID + ScarFace_Stage1_Crypter (score 4 each)",
+  "pipeline_end_to_end": "killstealers 0.4.6: payload -> Language Go (high: Go buildinfo, go1.21.5), Garble generic layer fires, Family ScarFace (score 6), runner-up AgentTesla at 1 (the tolerated w1 decoy-dword residual), extractors/ScarFace dispatched, KSEXTRACT artifact surfaced; stage-1 tie scenario (36bc, 46af, d33f) -> ScarFace 4 vs RevStealer 4 resolved by meta.priority to ScarFace with RevStealer as runner-up (RevStealer_Crypter_ID legitimately fires: the flow-walking crypter service is shared, see cross_family_qa); b48def41 -> ScarFace 4 vs RevStealer 3 outright"
+ },
+ "negative_controls": {
+  "yara": "279 repo negatives (testdata fixtures, sample_tests, all shipped extractor binaries, both pipeline binaries) + 399 system ELF files scanned: 0 fires from scarface_suite.yar; cross-family spot check of scarface_suite against every other-family extractor binary: 0 fires",
+  "yara_self_match": "0 (71 anchors XOR(0x5A)-hex-encoded in extractor source; compiled ScarFace and ScarFace.exe scanned against scarface_suite.yar: no fires; the payload rule's masquerade strings are additionally checked in wide VS_VERSION_INFO form only, which no compiled Go tooling can carry for these values, closing the plaintext-ASCII self-identification path found in the round's first build)",
+  "extractor": "678 negatives (repo fixtures, sample_tests, all shipped extractor binaries including both new ScarFace builds, both pipeline binaries, first 400 system ELF files): exit 0 everywhere, identified:false everywhere, 0 crashes, slowest single run 0.07 s (caddy)",
+  "off_family_timing": "serial: stage-1 13.9 MB ~0.05 s, 11.8 MB ~0.04 s, 15.3 MB ~0.06 s, 12.7 MB ~0.05 s; payload 4.3 MB ~0.03 s"
+ },
+ "public_record": [
+  "SonicWall, An In-Depth Look at Scarface Stealer, 2026-03-16: the Go stealer generation with space/rocket-themed junk strings, main.Microphone audio capture, main.Thumbnails screenshot capture, config embedded through Go embed, PE timestamps tampered to 1969, browser credential harvesting, HTTP/TLS C2",
+  "This corpus documents the newer 2026 campaign generation: garble name/literal obfuscation replaces the junk-string generation, delivery moves to a SQLite.Interop.dll side-loading payload, and the statically recoverable C2 infrastructure moves from embedded config to the payload's genuine Sectigo DV certificate identity (cloud38828d.stackpathdns.com / *.stackpathdns.com)",
+  "The shared flow-walking crypter service and its trampoline geometry are documented in docs/families/RevStealer.md (v0.4.1 round) - the four stage-1 builds of this corpus extend that service census with stale-2018/2021 and future-2103 timestamp variants, the PNG icon vs high-entropy .rsrc resource shapes and the dropper import battery variant",
+  "SonicWall-documented capability class (browser data, system inventory, microphone/screenshot capture over HTTP/TLS) is consistent with the payload's dynamic-resolution API battery (DPAPI, certificate stores, PFX import, pseudo-console, named pipes, services, WTS tokens)"
+ ],
+ "scope_note": "full 1035-PE collection-corpus matrix not re-run for this single-family round (same scope note as the Meduza/Rusty/Needle rounds); suite pre-checked against the negative set, all shipped extractor binaries, both pipeline binaries and the system ELF set",
+ "nothing_executed": true,
+ "cross_family_qa": [
+  {
+   "issue": "RevStealer_Crypter_ID (w3) + RevStealer_Crypter_Support (w1) fire on the ScarFace stage-1 builds (RevStealer score 4 on 36bc/46af/d33f, 3 on b48def41) - legitimately: the flow-walking crypter is a shared commercial service already documented as such in the RevStealer family reference; a family-neutral crypter-shape rule cannot separate the customers, and no count threshold can (the ScarFace trampoline band 47-62 overlaps the RevStealer corpus band 40-86)",
+   "fix": "campaign-scoped identification instead of geometry out-muscling: ScarFace_Stage1_ID (w3, meta.priority=10) requires the observed corporate identity templates (2 identity anchors with at least one company name) on top of the same geometry; on ScarFace builds the 4-4 score tie resolves to ScarFace by priority (ScarFace rules carry priority 10, RevStealer crypter rules carry none), while genuine RevStealer builds carry none of the campaign identities and never satisfy ScarFace_Stage1_ID - both sides keep their true family; the campaign-agnostic ScarFace_Stage1_Crypter stays at weight 1 so it cannot outvote any other family's w3 identification on shared-service builds; pipeline end-to-end verified: ScarFace (score 4); runner-up RevStealer at 4, no tie() reported"
+  },
+  {
+   "issue": "Whitesnake_Suite (w3) fired on the 36bc stage-1 build through its 4-byte WSR$ anchor: a single random 4-byte collision (byte count 1 in the whole 13.5 MB mutated payload section, no other Whitesnake anchor present) - the only sub-8-byte anchor in that rule and a demonstrated FP class for high-entropy packed sections",
+   "fix": "QA guard on the overclaiming anchor, mirroring the v0.4.3 Mops / v0.4.4 Warden / v0.4.5 RedMeta gate pattern: the Whitesnake_Suite condition becomes '($a1 or $a3 or $a4) or 2 of them' - the three long anchors still identify alone, a lone WSR$ hit now requires one corroborating anchor; coverage is preserved by construction (both documented .NET stub forms carry WSR$ together with the [C2_LIST] placeholder or the brand, and the Linux stub form uses LWSR$ which is not the $a2 anchor at all); the only lost case is exactly the demonstrated FP class: a file whose entire Whitesnake evidence is one 4-byte hit"
+  },
+  {
+   "issue": "AgentTesla_Suite_Support (w1) fires on the payload DLL through decoy-dword residuals (23 occurrences of one 4-byte decoy constant, 1 of another in the 4.3 MB Go rodata) - weight 1 support residual, below any identification threshold",
+   "resolution": "tolerated per the repo bar (a w1 support rule never identifies alone; the payload scores ScarFace 6 with AgentTesla the runner-up at 1, as the pipeline end-to-end shows); no rule touched"
+  }
+ ]
+}

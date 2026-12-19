@@ -1,0 +1,19 @@
+{
+  "_comment": "Known-bad Authenticode identities (Stage 1 SIGNED flag enrichment). thumbprint = SHA256 hex of the DER certificate blob (as shown by Get-AuthenticodeSignature / osslsigncode). serial = hex of the certificate serialNumber INTEGER. 'name' is a free-form label for reporting. The GALAXY HOMES LIMITED entry is a placeholder: fill in the real thumbprint/serial from the Rhadamanthys/Amadey sample research (values not present in the shipped PDF corpus).",
+  "thumbprints": {
+    "0000000000000000000000000000000000000000000000000000000000000000": {
+      "name": "GALAXY HOMES LIMITED (placeholder - replace with measured thumbprint)"
+    },
+    "93f3bf8b6d24fd5e95d09f53cc65dc2565a7e2f02d135f57f541fc905828be06": {
+      "name": "Exodus Movement, Inc. (self-signed masquerade - Warden Stealer standalone build, sha256 4cb8f7a1...)"
+    }
+  },
+  "serials": {
+    "0000000000000000": {
+      "name": "GALAXY HOMES LIMITED (placeholder - replace with measured serial)"
+    },
+    "64205a85ce1f1348aa929b14b4620a6ca3c8bbd4": {
+      "name": "Exodus Movement, Inc. (self-signed masquerade - Warden Stealer standalone build, 4cb8f7a1...)"
+    }
+  }
+}

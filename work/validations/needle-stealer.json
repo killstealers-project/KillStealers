@@ -1,0 +1,93 @@
+{
+  "family": "NeedleStealer",
+  "round": "v0.4.4",
+  "date": "2026-12-19",
+  "method": "static only; nothing executed, interpreted or emulated (five MalwareBazaar AES archives with the standard infected password extracted via pyzipper; analysis via pefile byte scans, go buildinfo/pclntab symbol recovery, openssl DER parsing of the crypter signature, yara-python 4.5.4 for rule parity, and the round's own extractor)",
+  "material": [
+    {
+      "path": "b3b1b40a0c945e4867e62a6218ab12415de10354471a99ccf32150b4efb36f8d.exe",
+      "sha256": "b3b1b40a09c8b7f32ce5e43675500091e300962130d0a881dca34273ce7ac281",
+      "role": "needle-app Go core build (go1.25.0, module needle-app, -trimpath, kernel32-only imports, modernc.org/sqlite); 403 function symbols recovered, C2 https://dubl2allremriki.com/api/v2, panel key alk_2c0b08f3... (the alk_ format)"
+    },
+    {
+      "path": "7a43461961a2e4aa94b537b083b6ab090532857cbfe5a412efa142c637bc8f3e.exe",
+      "sha256": "7a43461961a2e4aa94b537b083b6ab090532857cbfe5a412efa142c637bc8f3e",
+      "role": "Go extension-interceptor build (module 'text', the Malwarebytes-documented ext package, go1.24.0); embedded cfg.json carved (11 config keys + the Secure-Preferences ext_manifest pinning blob), C2 https://allremdeskriki.com/api/v2, same alk_ key as the core build"
+    },
+    {
+      "path": "64d6925c0c945e4867e62a6218ab12415de10354471a99ccf32150b4efb36f8d.exe",
+      "sha256": "64d6925c0c945e4867e62a6218ab12415de10354471a99ccf32150b4efb36f8d",
+      "role": "needle_client Rust remote agent (PDB needle_client.pdb, ~672 crates, rustls, d3d11/dxgi capture, PE ts 2026-08-11); embedded cfg.json carved (needle_server http://136.244.100.54:9643, needle_secret 180a7d9a...e40, auto_start true), 512-byte zeroed .cfg builder slot, 7168-byte .meta PIC blob carved (KERNEL32/NTDLL VirtualProtect prologue + MSVC-object markers)"
+    },
+    {
+      "path": "ba09e7d844575315ac839b80e2e306a9f6dd6de5dad5c10e47074e741899765d.exe",
+      "sha256": "ba09e7d844575315ac839b80e2e306a9f6dd6de5dad5c10e47074e741899765d",
+      "role": "aethsync .NET Native AOT loader (Peridot.DesktopUtility 3.2.0.0, Moonshine.Core shim, PE ts 2026-07-02); .gfx encrypted container 10,514,944 B at entropy 8.0 + 2,097,152-byte repeating 4-byte junk overlay; advisory attribution (public UnpacMe campaign analyses; no needle bytes in the encrypted body)"
+    },
+    {
+      "path": "94fc8f2c42dba35799a2d4dff80ffe2f9bead57ae9ae9f2bbdd897b4d381265c.exe",
+      "sha256": "94fc8f2c42dba35799a2d4dff80ffe2f9bead57ae9ae9f2bbdd897b4d381265c",
+      "role": "Ruecker-and-Sons-signed crypter stage (PE ts 2026-03-31, empty import table, 8.0-entropy body, German-typo Config* cluster); Authenticode parsed: operator-run fake CA chain (Ruecker and Sons Autorite de Certification -> Intermediate CA 1 -> leaf Windler - Goldner Worldwide, serial 0E9B188E..., sha384WithRSA, DigiCert RFC3161 timestamp only), program digest 24664c01...D11B; advisory attribution (no needle bytes in the encrypted body)"
+    }
+  ],
+  "positive_results": {
+    "yara": {
+      "b3b1b40a (go-core)": [
+        "NeedleStealer_GoCore_ID (w3)",
+        "NeedleStealer_GoCore_Support (w1)"
+      ],
+      "7a434619 (go-ext)": [
+        "NeedleStealer_GoExt_ID (w3)"
+      ],
+      "64d6925c (rust-agent)": [
+        "NeedleStealer_RustAgent_ID (w3)",
+        "NeedleStealer_RustAgent_Support (w1)"
+      ],
+      "ba09e7d8 (aethsync)": [
+        "NeedleStealer_Loader_Aethsync (w2)"
+      ],
+      "94fc8f2c (crypter)": [
+        "NeedleStealer_Crypter_Signed (w2)"
+      ],
+      "pipeline_scoring": {
+        "go-core": "NeedleStealer 4 (winner)",
+        "go-ext": "NeedleStealer 3 (winner)",
+        "rust-agent": "NeedleStealer 4 (winner)",
+        "aethsync": "NeedleStealer 2 (winner)",
+        "crypter": "NeedleStealer 2 (winner)"
+      }
+    },
+    "extractor": {
+      "b3b1b40a": "identified (variant go-core): module + session-API + harvest battery + ABE/elevator-injection + wallet/app battery + config schema tags; config: api_key alk_2c0b08f3..., server_url https://dubl2allremriki.com/api/v2, go1.25.0 build id b6-eBPki..., module needle-app, -trimpath, timestamp zeroed",
+      "7a434619": "identified (variant go-interceptor): 13 interception config tags + base/ctrl/meta.zip bundles + 15-anchor support battery; config: all 11 embedded cfg.json keys recovered verbatim (self_destruct true, base_extension false, smart_pin_replaced_extensions true, harvest_two_factor false, ...) + ext_manifest pinning shape (dnr ruleset, <all_urls>, from_webstore false, Secure Preferences); artifact NeedleStealer_carved_interceptor_cfg.json",
+      "64d6925c": "identified (variant rust-remote-agent): config contract + 12 hidden-desktop object anchors + rust build battery + .meta import prologue; config: needle_server http://136.244.100.54:9643, needle_secret 180a7d9a...e40, auto_start true, debug false, cfg-section 512B zeroed, meta-section 7168B; artifacts NeedleStealer_carved_agent_cfg.json + NeedleStealer_carved_meta_blob.bin",
+      "ba09e7d8": "identified (variant aethsync-loader): identity battery (8 anchors), .gfx 10514944 B entropy 8.00, overlay 2097152 B repeating 4-byte pattern; advisory note in config_notes",
+      "94fc8f2c": "identified (variant signed-crypter): 10-anchor Config* cluster + fake-CA identity + Authenticode 9968 B; program digest 24664c01...D11B recovered from the SpcIndirectData structure; advisory note in config_notes",
+      "artifacts": "carve integrity verified: the carved agent cfg.json is byte-identical to the embedded JSON block and parses; the carved .meta blob hashes equal the on-disk section bytes"
+    }
+  },
+  "negative_controls": {
+    "yara": "1304 negatives scanned (repo fixtures, sample_tests ACR.dll.bin/Meta.exe.bin/RedLine.exe.bin, all 125 shipped extractor binaries incl. the new NeedleStealer pair, both pipeline binaries, system files, plus the full ASK Stealer kit corpus as off-family material) - 0 fires",
+    "yara_self_match": "0 (139 anchors XOR-hex-encoded in extractor source; compiled NeedleStealer and NeedleStealer.exe scanned with the suite - no fires)",
+    "extractor": "2175 negatives (fixtures, sample_tests, all 125 shipped extractor binaries including the new pair, both pipeline binaries, the full ASK Stealer kit corpus, system binaries) - 0 identification fires, all exit 0 with identified:false",
+    "off_family_timing": "serial: rust-agent 7.9 MB 0.09s, go-ext 10.5 MB 0.12s, crypter 7.2 MB 0.11s, go-core 10.8 MB 0.12s, aethsync 13.6 MB 0.24s; off-family extractor binaries 0.00-0.03s"
+  },
+  "public_record": [
+    "Malwarebytes Threat Intelligence, April 2026: Needle Stealer modular Go infostealer (ext package, extension module, wallet spoofers, iviewers.dll delivery, Amadey/GCleaner/CountLoader distribution)",
+    "Arctic Wolf Labs, July 2026: NeedleStealer framework components in the CastleLoader/Noidret campaign (Rust desktop wallet spoofer, Go extension installer, kileant.com C2)",
+    "UnpacMe public analyses: aethsync.dll InternalName samples of the same loader lineage",
+    "Glarysoft startup catalog: aethsync persistence under random executable names"
+  ],
+  "scope_note": "full 1035-PE collection-corpus matrix not re-run for this single-family round (same scope note as the ASK round); the suite was pre-checked against the repo's complete negative set (fixtures, sample_tests, all shipped extractor binaries, both pipeline binaries, system files) plus the previous round's full ASK Stealer kit as off-family material",
+  "nothing_executed": true,
+  "cross_family_qa": [
+    {
+      "issue": "WardenStealer_Kit_ID (w3) fired on the needle_client Rust remote agent: the encoded-pool gate counts overlapping [\\x21-\\x7e]{400} regex starts, and the agent's dense windows-crate string tables produce 18,666 starts from stock Rust text - an order of magnitude ABOVE the entire Warden corpus range (529-1645), so no count threshold can separate them (the ASK-round sqlite guard does not apply: the agent carries no SQLite)",
+      "fix": "four needle-agent identity anchors (needle-hidden-capture, needle-hidden-input, NeedleRemoteAgent, needle_client.pdb) added as negative guards to the pool disjunct only, mirroring the v0.4.3 sqlite-guard pattern; Warden builds are Rust without any needle bytes, so their coverage is unchanged (all three >700KB fixtures and the whole negative battery re-run clean; 0 fires on all five Needle samples after the fix)"
+    },
+    {
+      "issue": "residual weight-1 informational hits on Needle binaries (AgentTesla_Suite_Support on the Go core/agent/interceptor builds, AuraStealer_Morphed_Code_Heuristic / SalatStealer_Stage_Rust_BlobLoader / StealC_Suite_Support on the Rust agent, RiseProStealer_Suite_Support on the Go core)",
+      "resolution": "documented, tolerated per the repo bar (only weight-3 cross-family fires gate identification); winner margins 3:1 on the interceptor, 4:1 on the core and the agent, 2:1 on the two delivery stages"
+    }
+  ]
+}

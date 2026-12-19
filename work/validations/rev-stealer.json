@@ -1,0 +1,104 @@
+{
+ "family": "RevStealer",
+ "round": "v0.4.1",
+ "date": "2026-12-18",
+ "method": "static only; nothing executed (pyzipper used for the AES sample zips; capstone + a purpose-built mini x86-64 interpreter used for the trampoline-chain re-trace that confirmed the environment-read divergence)",
+ "material": [
+  {
+   "path": "2d90f98edbc4aed3df3c45d2811cdd14c7721cbb01c5452d4b18f15d3088e67f.exe",
+   "sha256": "2d90f98edbc4aed3df3c45d2811cdd14c7721cbb01c5452d4b18f15d3088e67f",
+   "role": "MalwareBazaar crypter build (AES zip, password 'infected')"
+  },
+  {
+   "path": "4708b3d4c515b94c9cf24319a198d0967481c5b6f118bba7dc85dfe240dc028a.exe",
+   "sha256": "4708b3d4c515b94c9cf24319a198d0967481c5b6f118bba7dc85dfe240dc028a",
+   "role": "MalwareBazaar crypter build (AES zip, password 'infected')"
+  },
+  {
+   "path": "9b8edb575f95c0959333bd7c889da99969d37d800601a0fe0a33c1413fbad37e.exe",
+   "sha256": "9b8edb575f95c0959333bd7c889da99969d37d800601a0fe0a33c1413fbad37e",
+   "role": "MalwareBazaar crypter build (AES zip, password 'infected')"
+  },
+  {
+   "path": "revStealer_likelypacked.exe.bin",
+   "sha256": "a798e2a181a6f5f1f894ee1170dee706f6dcd21a92e1ff14d21f70841cb79c8f",
+   "role": "kit-carried packed build (operator kit /other)"
+  },
+  {
+   "path": "REVSTEALER_-_White_paper.pdf",
+   "sha256": "8ee36e0092afd7797befb1b941be5f6b8231e906bbe7993c431df975bae7a4f7",
+   "role": "Elastic Security Labs white paper (reference documentation)"
+  },
+  {
+   "path": "revstealer-cfg.exe (go 1.24 source main.go + revstealer_cfg.c)",
+   "sha256": "77eefa930074277a8ee47839d704e7e08d00460dc046f2b6945873b982463664",
+   "role": "kit-carried reference config scanner - ported and extended into this round's extractor"
+  }
+ ],
+ "positive_results": [
+  {
+   "sample": "2d90f98edbc4aed3...",
+   "extractor": "identified (crypter score 8): 52 write-trampolines / 72 pushfq+movabs heads / 69 popfq+lea+call tails, virtual-only retained core headers, decoy import battery (lstrlenA/CheckDlgButton/ShellAboutW/GetTextAlign), chunk table 220635 entries / 3671400 bytes @ .&S4+0x767690, 6 PNG icons; carves: imm32 evidence + both chunk-stream orderings",
+   "yara": [
+    "RevStealer_Crypter_ID (w3)",
+    "RevStealer_Crypter_Support (w1)"
+   ]
+  },
+  {
+   "sample": "4708b3d4c515b94c...",
+   "extractor": "identified (crypter score 8): 51/75/79 trampolines, decoy battery (CompareStringA/KillTimer/CreateFontW), chunk table 189971 entries / 3148568 bytes @ .|02+0x69edf5, 6 PNG icons",
+   "yara": [
+    "RevStealer_Crypter_ID (w3)",
+    "RevStealer_Crypter_Support (w1)"
+   ]
+  },
+  {
+   "sample": "9b8edb575f95c095...",
+   "extractor": "identified (crypter score 8): 56/80/86 trampolines, same decoy battery, chunk table 229495 entries / 3841840 bytes @ .Pc.+0x77d866, 7 PNG icons",
+   "yara": [
+    "RevStealer_Crypter_ID (w3)",
+    "RevStealer_Crypter_Support (w1)"
+   ]
+  },
+  {
+   "sample": "a798e2a181a6f5f1... (revStealer_likelypacked.exe.bin)",
+   "extractor": "identified (crypter score 7): 44/52/61 trampolines, decoy battery (GetVersion/IsZoomed/GetROP2), chunk table 12547 entries / 261184 bytes @ .(]4+0x9ed04",
+   "yara": [
+    "RevStealer_Crypter_ID (w3)",
+    "RevStealer_Crypter_Support (w1)"
+   ]
+  },
+  {
+   "sample": "synthesized unpacked-core fixtures (Elastic sequences + config constants + AES-256 C2 blobs)",
+   "extractor": "identified: 6/6 Elastic sequences, constant battery, blocklists, routes/RPCs/contracts/mutex/charset; C2 recovered via documented key (monitor5.roast-core85.click:443 round-trip) and via the known-plaintext key brute-force on an unknown random key",
+   "yara": [
+    "RevStealer_Core_Elastic (w3)",
+    "RevStealer_Core_Constants (w2)"
+   ]
+  }
+ ],
+ "negative_results": [
+  {
+   "set": "Warden Stealer corpus (10 builds)",
+   "result": "extractor identified:false on all; 0 YARA hits"
+  },
+  {
+   "set": "repo testdata fixtures (13): ACR/Amatera, aura, redline ConfuserEx, clean Go, clean MSVC, meta stub, Salat chain (5), not_a_pe, tie_c2_ioc, truncated_pe",
+   "result": "extractor identified:false on all; 0 YARA hits"
+  },
+  {
+   "set": "revstealer-cfg.exe (Go reference scanner embedding the family constants)",
+   "result": "constants rule silent via the Go-build marker exclusion (signature tooling legitimately contains signatures)"
+  },
+  {
+   "set": "extractors/RevStealer.exe (this round's own Go binary)",
+   "result": "0 YARA hits"
+  }
+ ],
+ "notes": [
+  "crypter anti-emulation verified: a capstone-driven mini x86-64 interpreter traced the stage-1 trampoline chain from the entry stub through the stack pivot and the RIP-relative jump-table dispatch, and diverged exactly at the first live stack/ntdll read (movzx r8d, byte [rsi] with rsi derived from a stack-resident return address) - the walk order is environment-dependent by design",
+  "chunk-table order vs execution order: ~20% of chunk-tail E8s target the next table entry (vs 0.008% chance), so table order approximates the flow; both orderings carved",
+  "per-chunk entropy over the 12.5K-entry table of the kit build tops out at 6.0 (no encrypted chunks) - stage-2 is plaintext code, the core cipher is runtime-constructed",
+  "no AES S-box / ChaCha / RC4 / AES-NI constants anywhere in the corpus"
+ ]
+}

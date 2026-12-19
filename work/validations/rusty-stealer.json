@@ -1,0 +1,216 @@
+{
+  "family": "RustyStealer",
+  "extractor": "extractors/RustyStealer (+ .exe), toolsrc/rustystealerextractor",
+  "date": "2026-12-18",
+  "method": "static only; nothing executed",
+  "positives": [
+    {
+      "sample": "0af1f8785ef9b6b8b9a8d94101a966c3a688736431a3663b674f24709c270684.exe",
+      "tag": "0af1f878",
+      "sha256": "0af1f8785ef9b6b8b9a8d94101a966c3a688736431a3663b674f24709c270684",
+      "identified": true,
+      "components": [
+        "llm-telegram-dropper"
+      ],
+      "ioc_count": 5,
+      "ioc_kinds": [
+        "groq_api_key",
+        "service_url",
+        "tg_bot_token"
+      ],
+      "exit0": true,
+      "expected": "llm-telegram-dropper",
+      "pass": true
+    },
+    {
+      "sample": "42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7.exe",
+      "tag": "42f6ad25",
+      "sha256": "42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7",
+      "identified": true,
+      "components": [
+        "memory-loader-dll"
+      ],
+      "ioc_count": 1,
+      "ioc_kinds": [
+        "embedded_payload"
+      ],
+      "exit0": true,
+      "expected": "memory-loader-dll",
+      "pass": true
+    },
+    {
+      "sample": "52cc75df_unpacked.exe",
+      "tag": "52cc75df-unpacked",
+      "sha256": "acc19391558947847aa23235f495a9ac0fbc1203cf81e4ee14332314f50883a2",
+      "identified": true,
+      "components": [
+        "rdp-rat-core"
+      ],
+      "ioc_count": 2,
+      "ioc_kinds": [
+        "protocol_marker"
+      ],
+      "exit0": true,
+      "expected": "rdp-rat-core",
+      "pass": true
+    },
+    {
+      "sample": "9b37d451a5ff56a337a5398713326e98b07f70c672e3a1fd642dfc68a016d97b.exe",
+      "tag": "9b37d451",
+      "sha256": "9b37d451a5ff56a337a5398713326e98b07f70c672e3a1fd642dfc68a016d97b",
+      "identified": true,
+      "components": [
+        "td-pool-agent"
+      ],
+      "ioc_count": 5,
+      "ioc_kinds": [
+        "c2_pool",
+        "gate_path",
+        "gate_token"
+      ],
+      "exit0": true,
+      "expected": "td-pool-agent",
+      "pass": true
+    },
+    {
+      "sample": "ac0fae83caf6ed0125afca8fb2ce5984cf2e5c289e6a1e4042cd04a844b0e645.exe",
+      "tag": "ac0fae83",
+      "sha256": "ac0fae83caf6ed0125afca8fb2ce5984cf2e5c289e6a1e4042cd04a844b0e645",
+      "identified": true,
+      "components": [
+        "shell-agent"
+      ],
+      "ioc_count": 2,
+      "ioc_kinds": [
+        "c2_host",
+        "c2_port"
+      ],
+      "exit0": true,
+      "expected": "shell-agent",
+      "pass": true
+    },
+    {
+      "sample": "bf9b43f92423c47c6516d5e4af79fc0fef1355e49c9cbe88fd0271cda7268a76.exe",
+      "tag": "bf9b43f9",
+      "sha256": "bf9b43f92423c47c6516d5e4af79fc0fef1355e49c9cbe88fd0271cda7268a76",
+      "identified": true,
+      "components": [
+        "panel-rat"
+      ],
+      "ioc_count": 2,
+      "ioc_kinds": [
+        "aes_key_b64",
+        "c2_endpoint"
+      ],
+      "exit0": true,
+      "expected": "panel-rat",
+      "pass": true
+    },
+    {
+      "sample": "d7727129e70b3f0b064920f43ab7b9312cf273cd2e2be39d33f6591bf6315672.exe",
+      "tag": "d7727129",
+      "sha256": "d7727129e70b3f0b064920f43ab7b9312cf273cd2e2be39d33f6591bf6315672",
+      "identified": true,
+      "components": [
+        "pack-crypt-loader"
+      ],
+      "ioc_count": 1,
+      "ioc_kinds": [
+        "payload_resource"
+      ],
+      "exit0": true,
+      "expected": "pack-crypt-loader",
+      "pass": true
+    },
+    {
+      "sample": "dfa0d42ea4af878895d2aac55319d038828ca40fd6a696d3792a956ce8b7315a.exe",
+      "tag": "dfa0d42e",
+      "sha256": "dfa0d42ea4af878895d2aac55319d038828ca40fd6a696d3792a956ce8b7315a",
+      "identified": true,
+      "components": [
+        "operator-console"
+      ],
+      "ioc_count": 1,
+      "ioc_kinds": [
+        "svc_name"
+      ],
+      "exit0": true,
+      "expected": "operator-console",
+      "pass": true
+    },
+    {
+      "sample": "e7ef89ceb4b3128868d89fb73b9f966585ea2feac900143adb8d4c1b7d3187c5.exe",
+      "tag": "e7ef89ce",
+      "sha256": "e7ef89ceb4b3128868d89fb73b9f966585ea2feac900143adb8d4c1b7d3187c5",
+      "identified": true,
+      "components": [
+        "github-c2-agent"
+      ],
+      "ioc_count": 3,
+      "ioc_kinds": [
+        "github_c2_repo",
+        "github_token",
+        "service_url"
+      ],
+      "exit0": true,
+      "expected": "github-c2-agent",
+      "pass": true
+    },
+    {
+      "sample": "fa4c357ef1305396fce81041bb1b631377c6e64caeb406e1a53bc5939cb5641e.exe",
+      "tag": "fa4c357e",
+      "sha256": "fa4c357ef1305396fce81041bb1b631377c6e64caeb406e1a53bc5939cb5641e",
+      "identified": true,
+      "components": [
+        "upx-delivery-form"
+      ],
+      "ioc_count": 0,
+      "ioc_kinds": [],
+      "exit0": true,
+      "expected": "upx-delivery-form",
+      "pass": true
+    }
+  ],
+  "negatives": [
+    {
+      "sample": "mysticstealer_07b63c04cd2b6532b892368ef2b393b6b02f9ba659265c6efb3f81a1ac5089f3.exe",
+      "identified": false,
+      "components": [],
+      "exit0": true,
+      "pass": true
+    },
+    {
+      "sample": "mysticstealer_16861f7993bf2cab2d0248f22b6930810307b3618f33d888d9a0ca4b531962f1.exe",
+      "identified": false,
+      "components": [],
+      "exit0": true,
+      "pass": true
+    },
+    {
+      "sample": "oksistealer_0239bcbfae35cdefd367a9dc269287c92b666743018e45f6265495b43fbbb27c.exe",
+      "identified": false,
+      "components": [],
+      "exit0": true,
+      "pass": true
+    },
+    {
+      "sample": "raccoonstealerv2_0992771f4f12c5c9cd19949849a22bdcdae95615407b9bf62c093e5aada1f0d0.exe",
+      "identified": false,
+      "components": [],
+      "exit0": true,
+      "pass": true
+    },
+    {
+      "sample": "raccoonstealerv2_1dc9190028637257765735e9e8956d0a2ef2710055fdfc873240c7f09098b7e9.exe",
+      "identified": false,
+      "components": [],
+      "exit0": true,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "positives": "10/10",
+    "negatives": "5/5 clean",
+    "failures": 0
+  }
+}

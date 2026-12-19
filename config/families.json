@@ -1,0 +1,537 @@
+{
+  "_comment": "Per-suite family mapping (KillStealers 'per-suite map' convention). Keys are rule file names under --rules-dir. 'family' = scoring group; 'extractor' = binary name under --extractors-dir (without extension; .exe appended on Windows). Files without an entry fall back to meta.family (sanitized), then to the file base name.",
+  "suites": {
+    "44caliber_suite.yar": {
+      "family": "44CALIBER Stealer",
+      "extractor": "44caliber"
+    },
+    "ACRStealer_c2.yar": {
+      "family": "ACRStealer",
+      "extractor": "ACRStealer"
+    },
+    "ACRStealer_suite.yar": {
+      "family": "ACRStealer",
+      "extractor": "ACRStealer"
+    },
+    "AuraStealer_suite.yar": {
+      "family": "AuraStealer",
+      "extractor": "AuraStealer"
+    },
+    "SalatStealer_Stage_Rules.yar": {
+      "family": "SalatStealer",
+      "extractor": "SalatStealer_Extractor"
+    },
+    "SalatStealer_Suite.yar": {
+      "family": "SalatStealer",
+      "extractor": "SalatStealer_Extractor"
+    },
+    "abstealer_suite.yar": {
+      "family": "Ab-Stealer",
+      "extractor": "Abstealer"
+    },
+    "aesthetic_suite.yar": {
+      "family": "Aesthetic",
+      "extractor": "Aesthetic"
+    },
+    "agenttesla_suite.yar": {
+      "family": "AgentTesla",
+      "extractor": "AgentTesla"
+    },
+    "amnesiastealer_suite.yar": {
+      "family": "AmnesiaStealer",
+      "extractor": "Amnesiastealer"
+    },
+    "antarctida_suite.yar": {
+      "family": "Antarctida Stealer",
+      "extractor": "Antarctida"
+    },
+    "askstealer_suite.yar": {
+      "family": "ASK Stealer",
+      "extractor": "AskStealer"
+    },
+    "astralstealer_suite.yar": {
+      "family": "Astral Stealer",
+      "extractor": "AstralStealer"
+    },
+    "azorult_suite.yar": {
+      "family": "Azorult 3.3",
+      "extractor": "Azorult"
+    },
+    "berserkgrabber_suite.yar": {
+      "family": "Berserk Grabber",
+      "extractor": "BerserkGrabber"
+    },
+    "bhstealer_suite.yar": {
+      "family": "BH-Stealer",
+      "extractor": "BhStealer"
+    },
+    "blackcapgrabber_suite.yar": {
+      "family": "BlackCap-Grabber",
+      "extractor": "BlackcapGrabber"
+    },
+    "blackguardstealer_suite.yar": {
+      "family": "BlackGuard Stealer",
+      "extractor": "BlackguardStealer"
+    },
+    "blackstealer_suite.yar": {
+      "family": "Black Stealer v2.3 Dark Edition",
+      "extractor": "BlackStealer"
+    },
+    "blankgrabber_suite.yar": {
+      "family": "Blank Grabber",
+      "extractor": "Blankgrabber"
+    },
+    "blitzedstealer_suite.yar": {
+      "family": "Blitzed Grabber",
+      "extractor": "BlitzedStealer"
+    },
+    "bloodystealer_suite.yar": {
+      "family": "BloodyStealer",
+      "extractor": "Bloodystealer"
+    },
+    "blxstealer_suite.yar": {
+      "family": "BLX Stealer",
+      "extractor": "BlxStealer"
+    },
+    "bytetools_suite.yar": {
+      "family": "ByteTools Token Stealer",
+      "extractor": "Bytetools"
+    },
+    "collectorstealer_suite.yar": {
+      "family": "Collector Stealer v2.0.0",
+      "extractor": "CollectorStealer"
+    },
+    "cripstealer_suite.yar": {
+      "family": "CripStealer",
+      "extractor": "CripStealer"
+    },
+    "cstealer_suite.yar": {
+      "family": "CStealer",
+      "extractor": "Cstealer"
+    },
+    "cyberstealer_suite.yar": {
+      "family": "CyberStealer",
+      "extractor": "Cyberstealer"
+    },
+    "darkstealer_suite.yar": {
+      "family": "Dark-Stealer",
+      "extractor": "Darkstealer"
+    },
+    "dedsecstealer_suite.yar": {
+      "family": "Dedsec Stealer 2025",
+      "extractor": "DedsecStealer"
+    },
+    "destinystealer_suite.yar": {
+      "family": "Destiny Stealer",
+      "extractor": "DestinyStealer"
+    },
+    "doofistealer_suite.yar": {
+      "family": "DoofiStealer v3.0",
+      "extractor": "DoofiStealer"
+    },
+    "empyrean_suite.yar": {
+      "family": "Empyrean",
+      "extractor": "Empyrean"
+    },
+    "evilstealer_suite.yar": {
+      "family": "Evil Stealer",
+      "extractor": "EvilStealer"
+    },
+    "formbookxloader_suite.yar": {
+      "family": "FormBookXLoader",
+      "extractor": "FormBookXLoader"
+    },
+    "funstealer_suite.yar": {
+      "family": "FunStealer",
+      "extractor": "FunStealer"
+    },
+    "grabberbuilder_suite.yar": {
+      "family": "grabberBuilder",
+      "extractor": "Grabberbuilder"
+    },
+    "gremlinstealer_suite.yar": {
+      "family": "Gremlin Stealer",
+      "extractor": "GremlinStealer"
+    },
+    "hannibalstealer_suite.yar": {
+      "family": "Hannibal Stealer",
+      "extractor": "HannibalStealer"
+    },
+    "hawkisheyes_suite.yar": {
+      "family": "Hawkish-Eyes",
+      "extractor": "HawkishEyes"
+    },
+    "hazardv2_suite.yar": {
+      "family": "Hazard Token Grabber v2",
+      "extractor": "HazardV2"
+    },
+    "intelixstealer_suite.yar": {
+      "family": "Intelix Stealer",
+      "extractor": "IntelixStealer"
+    },
+    "intersel_suite.yar": {
+      "family": "Intersel",
+      "extractor": "Intersel"
+    },
+    "itroublvetsc_suite.yar": {
+      "family": "ItroublveTSC Token Browser Password Stealer Creator",
+      "extractor": "Itroublvetsc"
+    },
+    "kayzograbber_suite.yar": {
+      "family": "Kayzo Grabber",
+      "extractor": "KayzoGrabber"
+    },
+    "kematianc2_suite.yar": {
+      "family": "Kematian Stealer/C2",
+      "extractor": "Kematianc2"
+    },
+    "kievstealer_suite.yar": {
+      "family": "Kiev Stealer",
+      "extractor": "KievStealer"
+    },
+    "knightstealer_suite.yar": {
+      "family": "KnightStealer",
+      "extractor": "KnightStealer"
+    },
+    "krysamini_suite.yar": {
+      "family": "Krysa Mini Stealer",
+      "extractor": "KrysaMini"
+    },
+    "krystealer_suite.yar": {
+      "family": "KRY Stealer",
+      "extractor": "KryStealer"
+    },
+    "kudeta_suite.yar": {
+      "family": "Kudeta Token Grabber",
+      "extractor": "Kudeta"
+    },
+    "kudetatokengrabber_suite.yar": {
+      "family": "Kudeta Token Grabber",
+      "extractor": "KudetaTokenGrabber"
+    },
+    "legionstealer_suite.yar": {
+      "family": "Legion Stealer",
+      "extractor": "LegionStealer"
+    },
+    "lummastealer_suite.yar": {
+      "family": "Lumma Stealer",
+      "extractor": "LummaStealer"
+    },
+    "lunagrabber_suite.yar": {
+      "family": "Luna Token Grabber",
+      "extractor": "LunaGrabber"
+    },
+    "lunarstealer_suite.yar": {
+      "family": "Lunar Stealer",
+      "extractor": "LunarStealer"
+    },
+    "marsstealer_suite.yar": {
+      "family": "Mars Stealer",
+      "extractor": "MarsStealer"
+    },
+    "meduzastealer_suite.yar": {
+      "family": "Meduza Stealer",
+      "extractor": "MeduzaStealer"
+    },
+    "meltstealer_suite.yar": {
+      "family": "MeltStealer",
+      "extractor": "MeltStealer"
+    },
+    "mercurial_suite.yar": {
+      "family": "Mercurial Grabber",
+      "extractor": "Mercurial"
+    },
+    "mopsstealer_suite.yar": {
+      "family": "MopsStealer",
+      "extractor": "MopsStealer"
+    },
+    "muckstealer_suite.yar": {
+      "family": "Muck Stealer",
+      "extractor": "MuckStealer"
+    },
+    "mysticstealer_suite.yar": {
+      "family": "Mystic Stealer",
+      "extractor": "MysticStealer"
+    },
+    "necrostealer_suite.yar": {
+      "family": "Necro Stealer",
+      "extractor": "NecroStealer"
+    },
+    "needlestealer_suite.yar": {
+      "family": "NeedleStealer",
+      "extractor": "NeedleStealer"
+    },
+    "nullpointstealer_suite.yar": {
+      "family": "Nullpoint Stealer",
+      "extractor": "NullpointStealer"
+    },
+    "octalyn_suite.yar": {
+      "family": "Octalyn",
+      "extractor": "Octalyn"
+    },
+    "oksistealer_suite.yar": {
+      "family": "Oksi Stealer",
+      "extractor": "OksiStealer"
+    },
+    "orkstealer_suite.yar": {
+      "family": "Ork Password Stealer",
+      "extractor": "OrkStealer"
+    },
+    "oxilstealer_suite.yar": {
+      "family": "OXIL Stealer",
+      "extractor": "OxilStealer"
+    },
+    "pentagonstealer_suite.yar": {
+      "family": "Pentagon Stealer",
+      "extractor": "PentagonStealer"
+    },
+    "penumbra_suite.yar": {
+      "family": "Penumbra",
+      "extractor": "Penumbra"
+    },
+    "peredozstealer_suite.yar": {
+      "family": "Peredoz Stealer",
+      "extractor": "PeredozStealer"
+    },
+    "phantom_suite.yar": {
+      "family": "PhantomStealer",
+      "extractor": "PhantomStealer"
+    },
+    "phemedrone_suite.yar": {
+      "family": "Phemedrone Stealer",
+      "extractor": "Phemedrone"
+    },
+    "piratestealer_suite.yar": {
+      "family": "PirateStealer",
+      "extractor": "Piratestealer"
+    },
+    "pony_suite.yar": {
+      "family": "Pony",
+      "extractor": "Pony"
+    },
+    "poulight_suite.yar": {
+      "family": "Poulight Stealer",
+      "extractor": "Poulight"
+    },
+    "predator_suite.yar": {
+      "family": "Predator The Stealer",
+      "extractor": "Predator"
+    },
+    "pryntstealer_suite.yar": {
+      "family": "PryntStealer",
+      "extractor": "Pryntstealer"
+    },
+    "purelogsstealer_suite.yar": {
+      "family": "PureLogsStealer",
+      "extractor": "PureLogsStealer"
+    },
+    "rabbitstealer_suite.yar": {
+      "family": "Rabbit Stealer",
+      "extractor": "RabbitStealer"
+    },
+    "raccoonstealerv2_suite.yar": {
+      "family": "Raccoon Stealer V2",
+      "extractor": "RaccoonStealerV2"
+    },
+    "ragestealer_suite.yar": {
+      "family": "Rage Stealer",
+      "extractor": "RageStealer"
+    },
+    "rahidstealer_suite.yar": {
+      "family": "Rahid Stealer / Rahid RAT v2.0",
+      "extractor": "RahidStealer"
+    },
+    "raven_suite.yar": {
+      "family": "Raven",
+      "extractor": "Raven"
+    },
+    "rdpstealer_suite.yar": {
+      "family": "RDP Stealer",
+      "extractor": "RdpStealer"
+    },
+    "redmeta_suite.yar": {
+      "family": "RedMeta",
+      "extractor": "RedMetaSuite"
+    },
+    "remusstealer_suite.yar": {
+      "family": "Remus Stealer",
+      "extractor": "RemusStealer"
+    },
+    "revstealer_suite.yar": {
+      "family": "RevStealer",
+      "extractor": "RevStealer"
+    },
+    "rhadamanthys_suite.yar": {
+      "family": "Rhadamanthys",
+      "extractor": "Rhadamanthys"
+    },
+    "riseprostealer_suite.yar": {
+      "family": "RisePro Stealer",
+      "extractor": "RiseProStealer"
+    },
+    "rlstealer_suite.yar": {
+      "family": "RL Stealer",
+      "extractor": "Rlstealer"
+    },
+    "rosestealer_suite.yar": {
+      "family": "Rose Stealer",
+      "extractor": "RoseStealer"
+    },
+    "rustystealer_suite.yar": {
+      "family": "RustyStealer",
+      "extractor": "RustyStealer"
+    },
+    "salsastealer_suite.yar": {
+      "family": "Salsa Stealer",
+      "extractor": "Salsastealer"
+    },
+    "santastealer_suite.yar": {
+      "family": "SantaStealer",
+      "extractor": "Santastealer"
+    },
+    "scarface_suite.yar": {
+      "family": "ScarFace",
+      "extractor": "ScarFace"
+    },
+    "sentinelstealer_suite.yar": {
+      "family": "Sentinel Stealer",
+      "extractor": "SentinelStealer"
+    },
+    "shadowsniff_suite.yar": {
+      "family": "ShadowSniff",
+      "extractor": "Shadowsniff"
+    },
+    "sircookie_suite.yar": {
+      "family": "SirCookie",
+      "extractor": "Sircookie"
+    },
+    "sirkeira_suite.yar": {
+      "family": "Sirkeira Stealer",
+      "extractor": "Sirkeira"
+    },
+    "skuld_suite.yar": {
+      "family": "Skuld Stealer",
+      "extractor": "Skuld"
+    },
+    "soranstealer_suite.yar": {
+      "family": "Soran Stiller Builder",
+      "extractor": "SoranStealer"
+    },
+    "sryxen_suite.yar": {
+      "family": "Sryxen Stealer",
+      "extractor": "Sryxen"
+    },
+    "sryxengo_suite.yar": {
+      "family": "SryxenGo",
+      "extractor": "SryxenGo"
+    },
+    "stealc_suite.yar": {
+      "family": "StealC",
+      "extractor": "StealC"
+    },
+    "stealeriummain_suite.yar": {
+      "family": "Stealerium",
+      "extractor": "Stealerium"
+    },
+    "stealeriumv2main_suite.yar": {
+      "family": "Stealerium",
+      "extractor": "Stealerium"
+    },
+    "stormkitty_suite.yar": {
+      "family": "StormKitty",
+      "extractor": "StormKitty"
+    },
+    "svcstealer_suite.yar": {
+      "family": "SVC Stealer",
+      "extractor": "SvcStealer"
+    },
+    "thunderkitty_suite.yar": {
+      "family": "ThunderKitty",
+      "extractor": "ThunderKitty"
+    },
+    "titan_suite.yar": {
+      "family": "TitanStealer",
+      "extractor": "TitanStealer"
+    },
+    "tonyac2_suite.yar": {
+      "family": "Tonya",
+      "extractor": "Tonyac2"
+    },
+    "tornadostealer_suite.yar": {
+      "family": "Tornado Stealer / Soul Stealer",
+      "extractor": "TornadoStealer"
+    },
+    "toxsteal_suite.yar": {
+      "family": "ToxSteal",
+      "extractor": "Toxsteal"
+    },
+    "umbralstealer_suite.yar": {
+      "family": "Umbral Stealer v1.3",
+      "extractor": "UmbralStealer"
+    },
+    "unix_suite.yar": {
+      "family": "UnixStealer",
+      "extractor": "UnixStealer"
+    },
+    "varestealer_suite.yar": {
+      "family": "Vare Stealer",
+      "extractor": "VareStealer"
+    },
+    "vidar_suite.yar": {
+      "family": "Vidar",
+      "extractor": "Vidar"
+    },
+    "virostealer_suite.yar": {
+      "family": "VIRO Grabber",
+      "extractor": "ViroStealer"
+    },
+    "visage_suite.yar": {
+      "family": "Visage Stealer",
+      "extractor": "Visage"
+    },
+    "void_suite.yar": {
+      "family": "Void",
+      "extractor": "Void"
+    },
+    "vulturistealer_suite.yar": {
+      "family": "Vulturi Stealer",
+      "extractor": "VulturiStealer"
+    },
+    "walletstealer_suite.yar": {
+      "family": "Fancy Wallet Monitor & Recovery",
+      "extractor": "WalletStealer"
+    },
+    "wardenstealer_suite.yar": {
+      "family": "WardenStealer",
+      "extractor": "WardenStealer"
+    },
+    "whitesnake_suite.yar": {
+      "family": "WhiteSnake Stealer",
+      "extractor": "Whitesnake"
+    },
+    "worldwindstealer_suite.yar": {
+      "family": "WorldWind Stealer",
+      "extractor": "WorldwindStealer"
+    },
+    "xfilestealer_suite.yar": {
+      "family": "XFile Stealer",
+      "extractor": "XfileStealer"
+    },
+    "xillenstealer_suite.yar": {
+      "family": "XillenStealer V4.0",
+      "extractor": "Xillenstealer"
+    },
+    "xorium_suite.yar": {
+      "family": "Xorium / CvMega Stealerv37 fork",
+      "extractor": "Xorium"
+    },
+    "zerotrace_suite.yar": {
+      "family": "ZeroTrace Stealer",
+      "extractor": "ZeroTrace"
+    },
+    "ztraceweb_suite.yar": {
+      "family": "ZTrace Web Stealer",
+      "extractor": "ZtraceWeb"
+    }
+  }
+}
